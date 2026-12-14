@@ -1,0 +1,1440 @@
+#root {
+  min-height: 100vh;
+}
+
+.dashboard-shell {
+  --navy: #112d3b;
+  --muted: #78878e;
+  --green: #126b58;
+  display: flex;
+  min-height: 100vh;
+  color: #233740;
+  background: #f5f8f8;
+}
+
+.dashboard-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: 0 0 252px;
+  flex-direction: column;
+  width: 252px;
+  height: 100vh;
+  min-height: 0;
+  padding: 27px 17px 18px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #d6e0e3;
+  background: #102b38;
+  transition: width 180ms ease, flex-basis 180ms ease, padding 180ms ease, transform 200ms ease;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  margin-bottom: 48px;
+}
+
+.brand-copy {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sidebar-collapse-toggle.MuiIconButton-root,
+.mobile-sidebar-close.MuiIconButton-root {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  color: #b7c5c9;
+}
+
+.sidebar-collapse-toggle.MuiIconButton-root:hover,
+.mobile-sidebar-close.MuiIconButton-root:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-collapse-toggle.MuiIconButton-root svg,
+.mobile-sidebar-close.MuiIconButton-root svg {
+  width: 19px;
+}
+
+.mobile-sidebar-close.MuiIconButton-root {
+  display: none;
+}
+
+.brand-symbol {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border-radius: 12px;
+  color: #10392f;
+  background: #a9dec6;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.brand-name {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: #a9dec6;
+  font-weight: 500;
+}
+
+.brand-caption {
+  margin-top: 2px;
+  color: #9cabb0;
+  overflow: hidden;
+  font-size: 7px;
+  letter-spacing: 0.65px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-label {
+  padding: 0 11px;
+  margin-bottom: 11px;
+  color: #83959c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.sidebar-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.sidebar-link.MuiListItemButton-root {
+  min-height: 46px;
+  gap: 13px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: #b7c5c9;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.sidebar-link.MuiListItemButton-root svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sidebar-link.MuiListItemButton-root:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-link.MuiListItemButton-root.Mui-selected,
+.sidebar-link.MuiListItemButton-root.Mui-selected:hover {
+  color: #fff;
+  background: #214552;
+}
+
+.sidebar-link.MuiListItemButton-root.Mui-selected::before {
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 23px;
+  border-radius: 0 4px 4px 0;
+  background: #9ed5bd;
+  content: "";
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.help-card {
+  padding: 15px 13px 12px;
+  margin-bottom: 17px;
+  border: 1px solid rgba(218, 234, 237, 0.12);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.help-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 11px;
+  place-items: center;
+  border-radius: 8px;
+  color: #a9dec6;
+  background: rgba(169, 222, 198, 0.12);
+}
+
+.help-icon svg {
+  width: 17px;
+}
+
+.help-card > .MuiTypography-root {
+  color: #eef4f3;
+  font-size: 12px;
+}
+
+.help-card > .MuiTypography-body2 {
+  margin-top: 4px;
+  color: #9cabb0;
+  font-size: 11px;
+}
+
+.help-card .MuiButton-root {
+  min-width: 0;
+  padding: 9px 0 0;
+  color: #a9dec6;
+  font-size: 11px;
+  text-transform: none;
+}
+
+.help-card .MuiButton-root svg {
+  width: 15px;
+  margin-left: 3px;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 4px 0;
+  border-top: 1px solid rgba(218, 234, 237, 0.13);
+}
+
+.profile-avatar.MuiAvatar-root,
+.topbar-avatar.MuiAvatar-root {
+  width: 34px;
+  height: 34px;
+  color: #153c34;
+  background: #bfdfd1;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.profile-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-copy .MuiTypography-root {
+  color: #edf3f3;
+  font-size: 11px;
+}
+
+.profile-copy .MuiTypography-caption {
+  color: #93a4aa;
+}
+
+.profile-chevron {
+  width: 17px;
+  color: #93a4aa;
+}
+
+.dashboard-sidebar.sidebar-collapsed {
+  flex-basis: 82px;
+  width: 82px;
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
+.sidebar-collapsed .brand-lockup {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  padding: 0;
+  margin-bottom: 29px;
+}
+
+.sidebar-collapsed .brand-copy,
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .sidebar-link span,
+.sidebar-collapsed .help-card,
+.sidebar-collapsed .profile-copy,
+.sidebar-collapsed .profile-chevron {
+  display: none;
+}
+
+.sidebar-collapsed .sidebar-collapse-toggle.MuiIconButton-root {
+  flex-basis: 100%;
+}
+
+.sidebar-collapsed .sidebar-link.MuiListItemButton-root {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar-collapsed .profile-row {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.dashboard-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  height: 72px;
+  flex: 0 0 72px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 1px solid #e8eeee;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.topbar-left,
+.topbar-actions,
+.breadcrumb {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb {
+  gap: 9px;
+}
+
+.breadcrumb .MuiTypography-root {
+  color: #819096;
+  font-size: 12px;
+}
+
+.breadcrumb .MuiTypography-colorTextPrimary {
+  color: #263b43;
+  font-weight: 650;
+}
+
+.breadcrumb svg {
+  width: 15px;
+  color: #aab5b9;
+}
+
+.topbar-actions {
+  position: relative;
+  gap: 15px;
+}
+
+.language-toggle.MuiButton-root,
+.onboarding-language-switch .MuiButton-root {
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid #dfe9e5;
+  border-radius: 7px;
+  color: #176b58;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.language-toggle.MuiButton-root:hover,
+.onboarding-language-switch .MuiButton-root:hover {
+  border-color: #b7d6c9;
+  background: #f0f8f4;
+}
+
+.onboarding-language-switch {
+  position: fixed;
+  z-index: 5;
+  top: 16px;
+  right: 18px;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-box {
+  display: flex;
+  width: 220px;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  border: 1px solid #e7ecec;
+  border-radius: 8px;
+  background: #fafcfc;
+  cursor: text;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.search-box:focus-within,
+.search-container.search-open .search-box {
+  border-color: #9dc8bc;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(38, 116, 102, 0.08);
+}
+
+.search-box > svg {
+  width: 17px;
+  color: #88979c;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #34474e;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #98a5a9;
+}
+
+.search-box > span {
+  flex: 0 0 auto;
+  padding: 2px 4px;
+  border: 1px solid #e2e8e8;
+  border-radius: 4px;
+  color: #89979b;
+  font-size: 9px;
+}
+
+.search-results.MuiBox-root {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(320px, calc(100vw - 32px));
+  max-height: 340px;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid #e6ecea;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(22, 53, 49, 0.16);
+}
+
+.search-result.MuiListItemButton-root {
+  display: flex;
+  min-height: 54px;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.search-result.MuiListItemButton-root:hover,
+.search-result.MuiListItemButton-root:focus-visible {
+  background: #f1f7f5;
+}
+
+.search-result > svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  color: #267466;
+}
+
+.search-result-title.MuiTypography-root {
+  color: #263b43;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.search-result-description.MuiTypography-root {
+  margin-top: 2px;
+  color: #819096;
+  font-size: 10px;
+}
+
+.search-empty.MuiTypography-root {
+  padding: 14px 12px;
+  color: #78878e;
+  font-size: 12px;
+}
+
+.header-icon-button.MuiIconButton-root {
+  width: 37px;
+  height: 37px;
+  border: 1px solid #e8eded;
+  color: #42575e;
+}
+
+.header-icon-button.MuiIconButton-root svg {
+  width: 19px;
+}
+
+.header-icon-button .MuiBadge-badge {
+  top: 7px;
+  right: 7px;
+  min-width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 2px solid #fff;
+}
+
+.mobile-menu-button.MuiIconButton-root {
+  display: none;
+}
+
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 40px 5.2% 20px;
+}
+
+.card-workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #34866f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.page-title.MuiTypography-root {
+  color: #163440;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1.1px;
+  line-height: 1.2;
+}
+
+.page-description.MuiTypography-root {
+  margin-top: 8px;
+  color: #78888d;
+  font-size: 13px;
+}
+
+.back-button.MuiButton-root {
+  color: #587078;
+  font-size: 12px;
+  text-transform: none;
+}
+
+.back-button svg {
+  width: 16px;
+  transform: rotate(180deg);
+}
+
+.add-card-panel.MuiPaper-root {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr);
+  gap: clamp(28px, 6vw, 90px);
+  min-height: 470px;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid #e8eeee;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 9px 28px rgba(32, 63, 71, 0.035);
+}
+
+.card-preview-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-preview {
+  display: flex;
+  min-height: 214px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 25px 20px;
+  overflow: hidden;
+  border-radius: 16px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 87% 14%, rgba(166, 224, 192, 0.23) 0, transparent 37%),
+    radial-gradient(ellipse at 4% 100%, rgba(0, 0, 0, 0.25) 0, transparent 52%),
+    linear-gradient(135deg, #176c5a, #10483f);
+  box-shadow: 0 20px 36px rgba(20, 91, 73, 0.2);
+}
+
+.card-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chip-mark {
+  position: relative;
+  display: flex;
+  width: 34px;
+  height: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.67);
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e1d39c, #bba964);
+}
+
+.chip-mark span:first-child {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: rgba(78, 77, 50, 0.45);
+}
+
+.chip-mark span:last-child {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: rgba(78, 77, 50, 0.45);
+}
+
+.card-brand {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.card-brand span {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+}
+
+.card-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.card-category-badge.MuiTypography-root {
+  max-width: 100%;
+  padding: 3px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 8px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-number {
+  margin-top: 19px;
+  font-family: "Courier New", monospace;
+  font-size: 19px;
+  letter-spacing: 1.8px;
+}
+
+.preview-details {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.preview-details > div:nth-child(2) {
+  margin-left: auto;
+}
+
+.preview-label {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.preview-value {
+  margin-top: 3px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.mastercard-mark {
+  display: flex;
+  margin-left: 2px;
+}
+
+.mastercard-mark span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e55043;
+}
+
+.mastercard-mark span + span {
+  margin-left: -8px;
+  background: rgba(255, 190, 62, 0.92);
+}
+
+.secure-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 19px 2px 0;
+}
+
+.secure-icon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border-radius: 50%;
+  color: #177359;
+  background: #e8f5ef;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.secure-note .MuiTypography-root {
+  font-size: 11px;
+}
+
+.secure-note .MuiTypography-body2 {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.card-form {
+  align-self: center;
+  width: 100%;
+  max-width: 490px;
+  justify-self: center;
+}
+
+.form-heading {
+  margin-bottom: 22px;
+}
+
+.form-heading .MuiTypography-h6 {
+  color: #1d3943;
+  font-size: 17px;
+}
+
+.form-heading .MuiTypography-body2 {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.card-form .MuiInputLabel-root {
+  font-size: 13px;
+}
+
+.card-form .MuiOutlinedInput-root {
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.card-form .MuiOutlinedInput-notchedOutline {
+  border-color: #dfe7e7;
+}
+
+.card-form .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #9ab8ad;
+}
+
+.card-form .MuiInputBase-input {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.card-category-field {
+  position: relative;
+}
+
+.card-category-field label {
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: 11px;
+  padding: 0 4px;
+  color: #78878e;
+  background: #fff;
+  font-size: 11px;
+}
+
+.card-category-field select {
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid #dfe7e7;
+  border-radius: 8px;
+  color: #34474e;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.card-category-field select:hover {
+  border-color: #9ab8ad;
+}
+
+.card-category-field select:focus-visible {
+  outline: 2px solid #267466;
+  outline-offset: 1px;
+}
+
+.save-card-option.MuiFormControlLabel-root {
+  margin: -3px 0 0 -8px;
+}
+
+.save-card-option .MuiFormControlLabel-label {
+  color: #53676d;
+  font-size: 11px;
+}
+
+.add-card-button.MuiButton-root {
+  min-height: 47px;
+  gap: 9px;
+  border-radius: 8px;
+  background: #126b58;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.add-card-button.MuiButton-root:hover {
+  background: #0e5848;
+  box-shadow: 0 6px 15px rgba(18, 107, 88, 0.15);
+}
+
+.add-card-button svg {
+  width: 19px;
+}
+
+.terms-note.MuiTypography-root {
+  margin-top: -7px;
+  color: #96a2a5;
+  font-size: 10px;
+  text-align: center;
+}
+
+.settings-panel.MuiPaper-root {
+  width: min(100%, 790px);
+  padding: 28px;
+  border: 1px solid #e8eeee;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.report-card.MuiPaper-root {
+  position: relative;
+  display: flex;
+  min-height: 205px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--report-border);
+  border-radius: 15px;
+  background: var(--report-background);
+  box-shadow: 0 8px 22px var(--report-shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.report-card.MuiPaper-root:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px var(--report-shadow);
+}
+
+.report-card.MuiPaper-root::after {
+  position: absolute;
+  right: -24px;
+  bottom: -38px;
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--report-decoration);
+  border-radius: 50%;
+  content: "";
+}
+
+.report-card-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.report-card-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--report-accent);
+  background: var(--report-icon-background);
+}
+
+.report-card-icon svg {
+  width: 21px;
+}
+
+.report-card-detail {
+  color: var(--report-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+}
+
+.report-card-title.MuiTypography-root {
+  color: #53666b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.report-card-value.MuiTypography-root {
+  margin-top: 5px;
+  color: #1d3943;
+  font-size: clamp(23px, 2.4vw, 29px);
+  font-weight: 760;
+  letter-spacing: -0.8px;
+}
+
+.report-card-note.MuiTypography-root {
+  margin-top: auto;
+  padding-top: 9px;
+  color: #829197;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.report-card-income {
+  --report-accent: #147657;
+  --report-border: #d7eee3;
+  --report-background: linear-gradient(145deg, #f1fbf5, #fff 80%);
+  --report-icon-background: #dff3e8;
+  --report-shadow: rgba(26, 117, 83, 0.08);
+  --report-decoration: rgba(20, 118, 87, 0.12);
+}
+
+.report-card-money-out {
+  --report-accent: #b66328;
+  --report-border: #f2dfcf;
+  --report-background: linear-gradient(145deg, #fff6ed, #fff 80%);
+  --report-icon-background: #ffead8;
+  --report-shadow: rgba(182, 99, 40, 0.08);
+  --report-decoration: rgba(182, 99, 40, 0.13);
+}
+
+.report-card-debts {
+  --report-accent: #a34555;
+  --report-border: #f0dce1;
+  --report-background: linear-gradient(145deg, #fff2f4, #fff 80%);
+  --report-icon-background: #f9dfe5;
+  --report-shadow: rgba(163, 69, 85, 0.08);
+  --report-decoration: rgba(163, 69, 85, 0.12);
+}
+
+.report-card-expenses {
+  --report-accent: #535db0;
+  --report-border: #e0e2f5;
+  --report-background: linear-gradient(145deg, #f3f4ff, #fff 80%);
+  --report-icon-background: #e5e6fb;
+  --report-shadow: rgba(83, 93, 176, 0.08);
+  --report-decoration: rgba(83, 93, 176, 0.12);
+}
+
+.report-card-monthly {
+  --report-accent: #167b89;
+  --report-border: #d7edf0;
+  --report-background: linear-gradient(145deg, #effafd, #fff 80%);
+  --report-icon-background: #dcf2f5;
+  --report-shadow: rgba(22, 123, 137, 0.08);
+  --report-decoration: rgba(22, 123, 137, 0.12);
+}
+
+.report-card-highlights {
+  --report-accent: #8a6a18;
+  --report-border: #efe7c9;
+  --report-background: linear-gradient(145deg, #fffbed, #fff 80%);
+  --report-icon-background: #f8efc9;
+  --report-shadow: rgba(138, 106, 24, 0.08);
+  --report-decoration: rgba(138, 106, 24, 0.13);
+}
+
+.report-highlight-message.MuiTypography-root {
+  margin-top: 2px;
+  color: #394d51;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.setting-row {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #edf1f1;
+}
+
+.setting-row .MuiTypography-root {
+  font-size: 13px;
+}
+
+.setting-row .MuiTypography-body2 {
+  margin-top: 4px;
+  color: #849196;
+  font-size: 11px;
+}
+
+.page-footer.MuiTypography-root {
+  padding-top: 22px;
+  color: #94a1a5;
+  font-size: 10px;
+}
+
+.page-footer span {
+  padding: 0 6px;
+  color: #b4c0c2;
+}
+
+.notification-popover.MuiPaper-root {
+  width: 320px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid #e8eeee;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(24, 53, 61, 0.15);
+}
+
+.notification-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #edf1f1;
+}
+
+.notification-heading .MuiTypography-root {
+  font-size: 13px;
+}
+
+.notification-heading .MuiTypography-caption {
+  color: #8a999d;
+  font-size: 10px;
+}
+
+.notification-heading > svg {
+  width: 19px;
+  color: #668078;
+}
+
+.notification-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 26px 15px 30px;
+  text-align: center;
+}
+
+.notification-empty-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 50%;
+  color: #36826d;
+  background: #eaf5f0;
+}
+
+.notification-empty-icon svg {
+  width: 21px;
+}
+
+.notification-empty .MuiTypography-root {
+  font-size: 12px;
+}
+
+.notification-empty .MuiTypography-body2 {
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .dashboard-sidebar {
+    flex-basis: 225px;
+    width: 225px;
+  }
+
+  .brand-lockup {
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .brand-caption {
+    font-size: 6px;
+    letter-spacing: 0.45px;
+  }
+
+  .dashboard-content {
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .topbar {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .add-card-panel.MuiPaper-root {
+    gap: 35px;
+    padding: 36px;
+  }
+
+  .reports-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-sidebar {
+    position: fixed;
+    z-index: 12;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 270px;
+    height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 200ms ease;
+  }
+
+  .dashboard-sidebar.sidebar-collapsed {
+    flex-basis: 270px;
+    width: 270px;
+    padding: 27px 17px 18px;
+  }
+
+  .dashboard-sidebar.sidebar-collapsed .brand-lockup {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 11px;
+    padding: 0 8px;
+    margin-bottom: 48px;
+  }
+
+  .dashboard-sidebar.sidebar-collapsed .brand-copy,
+  .dashboard-sidebar.sidebar-collapsed .sidebar-label,
+  .dashboard-sidebar.sidebar-collapsed .sidebar-link span,
+  .dashboard-sidebar.sidebar-collapsed .help-card,
+  .dashboard-sidebar.sidebar-collapsed .profile-copy,
+  .dashboard-sidebar.sidebar-collapsed .profile-chevron {
+    display: block;
+  }
+
+  .dashboard-sidebar.sidebar-collapsed .sidebar-link.MuiListItemButton-root {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .dashboard-sidebar.sidebar-collapsed .profile-row {
+    justify-content: flex-start;
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .dashboard-sidebar .sidebar-collapse-toggle.MuiIconButton-root {
+    display: none;
+  }
+
+  .dashboard-sidebar .mobile-sidebar-close.MuiIconButton-root {
+    display: inline-flex;
+  }
+
+  .dashboard-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    z-index: 11;
+    inset: 0;
+    display: block;
+    background: rgba(14, 33, 40, 0.42);
+  }
+
+  .topbar {
+    height: 62px;
+    flex-basis: 62px;
+    padding: 0 18px;
+  }
+
+  .mobile-menu-button.MuiIconButton-root {
+    display: inline-flex;
+    margin-left: -8px;
+    margin-right: 5px;
+    color: #345059;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .search-box {
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .search-box input,
+  .search-box > span {
+    display: none;
+  }
+
+  .search-container.search-open {
+    position: absolute;
+    z-index: 6;
+    top: 50%;
+    right: 0;
+    width: min(280px, calc(100vw - 32px));
+    transform: translateY(-50%);
+  }
+
+  .search-container.search-open .search-box {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 9px;
+    border: 1px solid #dfe8e5;
+    background: #fff;
+  }
+
+  .search-container.search-open .search-box input {
+    display: block;
+  }
+
+  .search-container.search-open .search-results {
+    right: 0;
+    left: auto;
+    width: 100%;
+  }
+
+  .search-box > svg {
+    width: 20px;
+  }
+
+  .settings-header-button {
+    display: none !important;
+  }
+
+  .topbar-avatar.MuiAvatar-root {
+    width: 31px;
+    height: 31px;
+  }
+
+  .dashboard-content {
+    padding: 28px 20px 17px;
+  }
+
+  .workspace-heading {
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .back-button.MuiButton-root {
+    min-width: 0;
+    padding: 7px 0;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .add-card-panel.MuiPaper-root {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: 0;
+    padding: 25px;
+  }
+
+  .card-preview-column {
+    gap: 0;
+  }
+
+  .card-preview {
+    min-height: 195px;
+  }
+
+  .secure-note {
+    display: none;
+  }
+
+  .card-form {
+    max-width: none;
+  }
+
+  .reports-grid {
+    gap: 12px;
+  }
+
+  .report-card.MuiPaper-root {
+    min-height: 190px;
+    padding: 17px;
+  }
+
+  .report-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 0 12px;
+  }
+
+  .breadcrumb {
+    gap: 4px;
+  }
+
+  .breadcrumb .MuiTypography:first-child,
+  .breadcrumb > svg {
+    display: none;
+  }
+
+  .breadcrumb .MuiTypography-root {
+    font-size: 10px;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+  }
+
+  .dashboard-content {
+    padding: 23px 14px 14px;
+  }
+
+  .workspace-heading {
+    gap: 8px;
+  }
+
+  .page-title.MuiTypography-root {
+    font-size: 25px;
+  }
+
+  .page-description.MuiTypography-root {
+    max-width: 270px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .back-button.MuiButton-root {
+    padding-top: 4px;
+    font-size: 0;
+  }
+
+  .back-button svg {
+    width: 20px;
+  }
+
+  .add-card-panel.MuiPaper-root {
+    gap: 23px;
+    padding: 18px 15px;
+  }
+
+  .card-preview {
+    min-height: 183px;
+    padding: 19px 18px 17px;
+  }
+
+  .preview-number {
+    font-size: 16px;
+  }
+
+  .notification-popover.MuiPaper-root {
+    width: min(320px, calc(100vw - 24px));
+  }
+
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-card.MuiPaper-root {
+    min-height: 178px;
+  }
+
+  .report-card-top {
+    align-items: center;
+    flex-direction: row;
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .search-box {
+    width: 30px;
+  }
+
+  .search-container.search-open {
+    width: calc(100vw - 32px);
+  }
+
+  .topbar-actions {
+    gap: 4px;
+  }
+
+  .language-toggle.MuiButton-root {
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 10px;
+  }
+
+  .header-icon-button.MuiIconButton-root {
+    width: 34px;
+    height: 34px;
+  }
+
+  .topbar-avatar.MuiAvatar-root {
+    width: 28px;
+    height: 28px;
+  }
+}
