@@ -1280,6 +1280,14 @@
     margin-bottom: 20px;
   }
 
+  .workspace-heading > :first-child {
+    min-width: 0;
+  }
+
+  .page-description.MuiTypography-root {
+    max-width: 100%;
+  }
+
   .back-button.MuiButton-root {
     min-width: 0;
     padding: 7px 0;
@@ -1288,6 +1296,8 @@
   }
 
   .add-card-panel.MuiPaper-root {
+    width: 100%;
+    min-width: 0;
     grid-template-columns: 1fr;
     gap: 28px;
     min-height: 0;
@@ -1308,6 +1318,11 @@
 
   .card-form {
     max-width: none;
+    min-width: 0;
+  }
+
+  .settings-panel.MuiPaper-root {
+    padding: clamp(18px, 5vw, 28px);
   }
 
   .reports-grid {
@@ -1379,6 +1394,18 @@
   .add-card-panel.MuiPaper-root {
     gap: 23px;
     padding: 18px 15px;
+  }
+
+  .settings-panel.MuiPaper-root {
+    padding: 18px 14px;
+  }
+
+  .setting-row {
+    gap: 8px;
+  }
+
+  .setting-row > :first-child {
+    min-width: 0;
   }
 
   .card-preview {

@@ -216,28 +216,31 @@
 
 @media (max-width: 760px) {
   .auth-page {
-    padding: 60px 16px 24px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 58px 14px 22px;
   }
 
-  .auth-card {
-    grid-template-columns: 1fr;
-    max-width: 500px;
+  .auth-card,
+  .auth-page-signup .auth-card {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(460px, 100%);
     min-height: 0;
     border-radius: 22px;
   }
 
   .auth-form-panel {
-    min-height: 540px;
-    padding: 25px clamp(24px, 8vw, 48px) 20px;
+    min-height: 0;
+    padding: 26px clamp(22px, 6vw, 36px) 20px;
   }
 
   .auth-form-content {
-    padding: 30px 0;
+    padding: 26px 0;
   }
 
   .auth-promo-panel {
-    min-height: 260px;
-    padding: 35px 26px;
+    min-height: 230px;
+    padding: 32px 24px;
   }
 
   .auth-promo-content h2.MuiTypography-root {
@@ -251,5 +254,47 @@
 
   .auth-promo-footer.MuiTypography-root {
     margin-top: 14px;
+  }
+
+  .auth-language.MuiButton-root {
+    top: 12px;
+    right: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-page {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .auth-card,
+  .auth-page-signup .auth-card {
+    border-radius: 18px;
+  }
+
+  .auth-form-panel {
+    padding: 22px 18px 16px;
+  }
+
+  .auth-form-content {
+    padding: 22px 0;
+  }
+
+  .auth-title.MuiTypography-root {
+    font-size: 29px;
+  }
+
+  .auth-subtitle.MuiTypography-root {
+    margin-bottom: 22px;
+  }
+
+  .auth-promo-panel {
+    min-height: 215px;
+    padding: 26px 18px;
+  }
+
+  .auth-promo-content h2.MuiTypography-root {
+    font-size: 27px;
   }
 }
