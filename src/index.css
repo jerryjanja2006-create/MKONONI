@@ -35,5 +35,29 @@ h6,
 .question-container h4,
 .report-card-title,
 .workspace-heading .eyebrow {
-  font-family: Algerian, "Algerian", "Poppins", "Times New Roman", serif;
+  font-family: "Algerian", "Poppins", "Times New Roman", serif;
+}
+
+@media (max-width: 760px) {
+  body,
+  button,
+  input {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .auth-title,
+  .auth-promo-content h2,
+  .brand-name,
+  .page-title,
+  .question-container h4,
+  .report-card-title,
+  .workspace-heading .eyebrow {
+    font-family: "Algerian", "Poppins", "Times New Roman", serif;
+  }
 }

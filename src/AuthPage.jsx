@@ -54,7 +54,7 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
         authError: "Imeshindikana kuhifadhi akaunti. Tafadhali jaribu tena.",
         rememberMe: "Nikumbuke kwenye kifaa hiki",
         rememberError: "Imeshindikana kuhifadhi chaguo lako la kukumbukwa.",
-        localOnly: "Toleo la majaribio: akaunti huhifadhiwa kwenye kivinjari hiki pekee.",
+        localOnly: "Toleo la majaribio: nenosiri huhifadhiwa kama heshi; tumia kidhibiti cha nenosiri cha kivinjari kujaza kiotomatiki.",
         savedAccountsTitle: "Akaunti zilizohifadhiwa kwenye kifaa hiki:",
         useAccount: "Tumia akaunti",
       }
@@ -83,7 +83,7 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
         authError: "We couldn't save your account. Please try again.",
         rememberMe: "Remember me on this device",
         rememberError: "We couldn't save your remember-me preference.",
-        localOnly: "Demo only: accounts are saved in this browser, not on a secure server.",
+        localOnly: "Demo only: passwords are stored as hashes; use your browser's password manager for autofill.",
         savedAccountsTitle: "Accounts saved on this device:",
         useAccount: "Use account",
       };
@@ -162,7 +162,7 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
             <Typography className="auth-subtitle">
               {isSignup ? text.signupPrompt : text.loginPrompt}
             </Typography>
-            <Box component="form" onSubmit={handleSubmit} className="auth-form">
+            <Box component="form" onSubmit={handleSubmit} className="auth-form" autoComplete="on">
               <Stack spacing={2}>
                 {!isSignup && savedAccounts.length > 0 && (
                   <Box className="saved-accounts">
@@ -193,7 +193,8 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
                   label={text.fullName}
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  autoComplete="name"
+                  name="username"
+                  autoComplete="username"
                   autoFocus
                   fullWidth
                 />
@@ -202,6 +203,7 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
+                  name="password"
                   inputRef={passwordInputRef}
                   autoComplete={isSignup ? "new-password" : "current-password"}
                   fullWidth
