@@ -349,6 +349,93 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
+  padding-bottom: 82px;
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  z-index: 20;
+  right: 28px;
+  bottom: 18px;
+  left: 276px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(88px, 1fr));
+  max-width: 620px;
+  min-height: 68px;
+  margin: 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(21, 76, 67, 0.10);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 38px rgba(27, 62, 54, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.bottom-nav-item.MuiButton-root {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 54px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 16px;
+  color: #71817f;
+  font-family: inherit;
+  text-transform: none;
+}
+
+.bottom-nav-item.MuiButton-root:hover {
+  background: #edf7f3;
+}
+
+.bottom-nav-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 9px;
+  transition: transform 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.bottom-nav-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.bottom-nav-label.MuiTypography-root {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 9px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom-nav-active.MuiButton-root {
+  color: #126b58;
+  background: #edf7f3;
+}
+
+.bottom-nav-active .bottom-nav-icon {
+  background: #dff2ea;
+}
+
+.bottom-nav-featured.MuiButton-root {
+  color: #fff;
+  background: linear-gradient(135deg, #126b58, #1f8f74);
+  box-shadow: 0 8px 18px rgba(18, 107, 88, 0.24);
+  transform: translateY(-5px);
+}
+
+.bottom-nav-featured.MuiButton-root:hover {
+  background: linear-gradient(135deg, #0e5848, #197d66);
+}
+
+.bottom-nav-featured .bottom-nav-icon {
+  height: 24px;
+  background: transparent;
 }
 
 .topbar {
@@ -635,10 +722,38 @@
   border-radius: 16px;
   color: #fff;
   background:
-    radial-gradient(ellipse at 87% 14%, rgba(166, 224, 192, 0.23) 0, transparent 37%),
-    radial-gradient(ellipse at 4% 100%, rgba(0, 0, 0, 0.25) 0, transparent 52%),
-    linear-gradient(135deg, #176c5a, #10483f);
-  box-shadow: 0 20px 36px rgba(20, 91, 73, 0.2);
+    radial-gradient(ellipse at 87% 14%, rgba(137, 195, 255, 0.24) 0, transparent 37%),
+    radial-gradient(ellipse at 4% 100%, rgba(0, 22, 82, 0.28) 0, transparent 52%),
+    linear-gradient(135deg, #2376c9, #0b3f86);
+  box-shadow: 0 20px 36px rgba(18, 82, 150, 0.24);
+}
+
+.card-preview-debit {
+  background:
+    radial-gradient(ellipse at 87% 14%, rgba(147, 255, 219, 0.22) 0, transparent 37%),
+    linear-gradient(135deg, #1d9a83, #075747);
+  box-shadow: 0 20px 36px rgba(7, 87, 71, 0.22);
+}
+
+.card-preview-virtual {
+  background:
+    radial-gradient(ellipse at 87% 14%, rgba(226, 189, 255, 0.28) 0, transparent 37%),
+    linear-gradient(135deg, #7951cf, #352166);
+  box-shadow: 0 20px 36px rgba(83, 54, 145, 0.24);
+}
+
+.card-preview-credit {
+  background:
+    radial-gradient(ellipse at 87% 14%, rgba(250, 216, 134, 0.2) 0, transparent 37%),
+    linear-gradient(135deg, #45444b, #171820);
+  box-shadow: 0 20px 36px rgba(35, 35, 42, 0.24);
+}
+
+.card-preview-prepaid {
+  background:
+    radial-gradient(ellipse at 87% 14%, rgba(255, 201, 168, 0.28) 0, transparent 37%),
+    linear-gradient(135deg, #e47b58, #9f3b4c);
+  box-shadow: 0 20px 36px rgba(159, 59, 76, 0.22);
 }
 
 .card-preview-top {
@@ -829,40 +944,158 @@
   padding-bottom: 14px;
 }
 
-.card-category-field {
+.card-type-picker {
+  min-width: 0;
+}
+
+.card-type-picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-type-picker-title.MuiTypography-root {
+  color: #4b6067;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.card-type-picker-hint.MuiTypography-root {
+  margin-top: 3px;
+  color: #829096;
+  font-size: 10px;
+}
+
+.card-type-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 3px;
+}
+
+.card-type-controls .MuiIconButton-root {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #e3eaea;
+  color: #42645d;
+}
+
+.card-type-controls .MuiSvgIcon-root {
+  width: 18px;
+}
+
+.card-type-carousel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #c5d8d1 transparent;
+  scrollbar-width: thin;
+}
+
+.card-type-option.MuiButton-root {
   position: relative;
-}
-
-.card-category-field label {
-  position: absolute;
-  z-index: 1;
-  top: -7px;
-  left: 11px;
-  padding: 0 4px;
-  color: #78878e;
+  display: flex;
+  min-width: 112px;
+  min-height: 92px;
+  flex: 0 0 112px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #e3eaea;
+  border-radius: 11px;
+  color: #4b6067;
   background: #fff;
-  font-size: 11px;
+  text-align: left;
+  text-transform: none;
+  scroll-snap-align: start;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.card-category-field select {
-  width: 100%;
-  height: 56px;
-  padding: 0 14px;
-  border: 1px solid #dfe7e7;
-  border-radius: 8px;
-  color: #34474e;
-  background: #fff;
-  font: inherit;
-  font-size: 13px;
-}
-
-.card-category-field select:hover {
+.card-type-option.MuiButton-root:hover {
   border-color: #9ab8ad;
+  background: #f9fcfb;
+  transform: translateY(-1px);
 }
 
-.card-category-field select:focus-visible {
+.card-type-option.MuiButton-root.is-selected {
+  border-color: #16846d;
+  box-shadow: 0 0 0 2px rgba(22, 132, 109, 0.12);
+  background: #f3faf7;
+}
+
+.card-type-option.MuiButton-root:focus-visible {
   outline: 2px solid #267466;
-  outline-offset: 1px;
+  outline-offset: 2px;
+}
+
+.card-type-mini-card {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #2376c9, #0b3f86);
+}
+
+.card-type-option-debit .card-type-mini-card {
+  background: linear-gradient(135deg, #1d9a83, #075747);
+}
+
+.card-type-option-virtual .card-type-mini-card {
+  background: linear-gradient(135deg, #7951cf, #352166);
+}
+
+.card-type-option-credit .card-type-mini-card {
+  background: linear-gradient(135deg, #45444b, #171820);
+}
+
+.card-type-option-prepaid .card-type-mini-card {
+  background: linear-gradient(135deg, #e47b58, #9f3b4c);
+}
+
+.card-type-mini-card span:first-child {
+  position: absolute;
+  top: 8px;
+  left: 7px;
+  width: 8px;
+  height: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 2px;
+}
+
+.card-type-mini-card span:last-child {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.card-type-option-label {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.card-type-option-mark {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  color: #14745f;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .save-card-option.MuiFormControlLabel-root {
@@ -879,7 +1112,7 @@
   gap: 9px;
   border-radius: 8px;
   background: #126b58;
-  box-shadow: none;
+  box-shadow: 0 8px 18px rgba(18, 107, 88, 0.20);
   font-size: 13px;
   font-weight: 700;
   text-transform: none;
@@ -887,17 +1120,26 @@
 
 .add-card-button.MuiButton-root:hover {
   background: #0e5848;
-  box-shadow: 0 6px 15px rgba(18, 107, 88, 0.15);
+  box-shadow: 0 8px 18px rgba(14, 88, 72, 0.24);
 }
 
 .add-card-button svg {
   width: 19px;
 }
 
+.card-form-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
 .terms-note.MuiTypography-root {
-  margin-top: -7px;
+  margin: 0;
+  padding: 0 8px;
   color: #96a2a5;
   font-size: 10px;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -1885,9 +2127,32 @@
 }
 
 @media (max-width: 760px) {
-  .card-form .MuiOutlinedInput-root,
-  .card-category-field select {
+  .card-form .MuiOutlinedInput-root {
     font-size: 16px;
+  }
+
+  .dashboard-main {
+    padding-bottom: 92px;
+  }
+
+  .mobile-bottom-nav {
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+    width: auto;
+    max-width: 520px;
+    min-height: 64px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px;
+    border-radius: 18px;
+  }
+
+  .bottom-nav-item.MuiButton-root {
+    height: 52px;
+  }
+
+  .bottom-nav-label.MuiTypography-root {
+    font-size: 8px;
   }
 
   .dashboard-sidebar {

@@ -84,6 +84,44 @@
   line-height: 1.65;
 }
 
+.saved-accounts {
+  padding: 10px 12px;
+  border: 1px solid #dce5e2;
+  border-radius: 13px;
+  background: #fbfcfc;
+}
+
+.saved-accounts-title.MuiTypography-root {
+  margin-bottom: 7px;
+  color: #64736f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.saved-accounts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.saved-account-button.MuiButton-root {
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid #cfe0da;
+  border-radius: 16px;
+  color: #286d62;
+  background: #edf7f3;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.saved-account-button.MuiButton-root:hover {
+  border-color: #286d62;
+  background: #e3f1ec;
+}
+
 .auth-form .MuiOutlinedInput-root {
   border-radius: 13px;
   background: #fbfcfc;

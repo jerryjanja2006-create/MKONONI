@@ -1,19 +1,23 @@
+import { useRef } from "react";
 import {
   Alert,
   Box,
   Button,
   Checkbox,
   FormControlLabel,
+  IconButton,
   Paper,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
 import AddCardOutlined from "@mui/icons-material/AddCardOutlined";
+import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 
 function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
   const { name, setName, category, setCategory, number, setNumber, expiry, setExpiry, cvc, setCvc, saveCard, setSaveCard } = card;
+  const cardTypesRef = useRef(null);
 
   return (
     <Box className="card-workspace">
@@ -30,7 +34,7 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
 
       <Paper elevation={0} className="add-card-panel">
         <Box className="card-preview-column">
-          <Box className="card-preview">
+          <Box className={`card-preview${category ? ` card-preview-${category}` : ""}`}>
             <Box className="card-preview-top">
               <Box className="chip-mark" aria-hidden="true"><span /><span /></Box>
               <Box className="card-brand-lockup">
@@ -76,14 +80,52 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
               onChange={(event) => setName(event.target.value)}
               autoComplete="cc-name"
             />
-            <Box className="card-category-field">
-              <label htmlFor="card-category">{text.cardCategory}</label>
-              <select id="card-category" value={category} onChange={(event) => setCategory(event.target.value)}>
-                <option value="" disabled>{text.selectCardCategory}</option>
+            <Box className="card-type-picker">
+              <Box className="card-type-picker-heading">
+                <Box>
+                  <Typography className="card-type-picker-title">{text.cardCategory}</Typography>
+                  <Typography className="card-type-picker-hint">{text.cardTypeHint}</Typography>
+                </Box>
+                <Box className="card-type-controls">
+                  <IconButton
+                    aria-label={text.previousCardTypes}
+                    onClick={() => cardTypesRef.current?.scrollBy({ left: -180, behavior: "smooth" })}
+                    size="small"
+                  >
+                    <ChevronLeft />
+                  </IconButton>
+                  <IconButton
+                    aria-label={text.nextCardTypes}
+                    onClick={() => cardTypesRef.current?.scrollBy({ left: 180, behavior: "smooth" })}
+                    size="small"
+                  >
+                    <ChevronRight />
+                  </IconButton>
+                </Box>
+              </Box>
+              <Box
+                className="card-type-carousel"
+                ref={cardTypesRef}
+                role="group"
+                aria-label={text.cardCategory}
+              >
                 {Object.entries(text.cardTypes).map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
+                  <Button
+                    key={value}
+                    type="button"
+                    className={`card-type-option card-type-option-${value}${category === value ? " is-selected" : ""}`}
+                    onClick={() => setCategory(value)}
+                    aria-pressed={category === value}
+                  >
+                    <span className="card-type-mini-card" aria-hidden="true">
+                      <span />
+                      <span />
+                    </span>
+                    <span className="card-type-option-label">{label}</span>
+                    <span className="card-type-option-mark">{category === value ? "✓" : ""}</span>
+                  </Button>
                 ))}
-              </select>
+              </Box>
             </Box>
             <TextField
               fullWidth
@@ -128,10 +170,12 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
                 {notice === "cardSaved" ? text.cardSaved : text.missingCard}
               </Alert>
             )}
-            <Button type="submit" fullWidth variant="contained" className="add-card-button">
-              <AddCardOutlined /> {text.addCardButton}
-            </Button>
-            <Typography className="terms-note">{text.terms}</Typography>
+            <Box className="card-form-footer">
+              <Button type="submit" fullWidth variant="contained" className="add-card-button">
+                <AddCardOutlined /> {text.addCardButton}
+              </Button>
+              <Typography className="terms-note">{text.terms}</Typography>
+            </Box>
           </Stack>
         </Box>
       </Paper>

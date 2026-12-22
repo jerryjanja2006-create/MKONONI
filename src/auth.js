@@ -79,6 +79,10 @@ export async function authenticateAccount(name, password) {
   return { success: true, user: { name: account.name } };
 }
 
+export function getSavedAccountNames() {
+  return getAccounts().map((account) => account.name);
+}
+
 export function getRememberedUser() {
   const name = localStorage.getItem(rememberedUserKey)?.trim();
   return name ? { name } : null;

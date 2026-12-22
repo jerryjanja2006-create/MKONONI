@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Alert,
   Box,
@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { getSavedAccountNames } from "./auth.js";
 import "./AuthPage.css";
 
 function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
@@ -24,6 +25,8 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
   const [rememberMe, setRememberMe] = useState(false);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [savedAccounts, setSavedAccounts] = useState(() => getSavedAccountNames());
+  const passwordInputRef = useRef(null);
   const isSignup = mode === "signup";
   const text = language === "sw"
     ? {
@@ -52,6 +55,8 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
         rememberMe: "Nikumbuke kwenye kifaa hiki",
         rememberError: "Imeshindikana kuhifadhi chaguo lako la kukumbukwa.",
         localOnly: "Toleo la majaribio: akaunti huhifadhiwa kwenye kivinjari hiki pekee.",
+        savedAccountsTitle: "Akaunti zilizohifadhiwa kwenye kifaa hiki:",
+        useAccount: "Tumia akaunti",
       }
     : {
         language: "Kiswahili",
@@ -79,6 +84,8 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
         rememberMe: "Remember me on this device",
         rememberError: "We couldn't save your remember-me preference.",
         localOnly: "Demo only: accounts are saved in this browser, not on a secure server.",
+        savedAccountsTitle: "Accounts saved on this device:",
+        useAccount: "Use account",
       };
 
   const changeMode = (nextMode) => {
@@ -88,6 +95,7 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
     setConfirmPassword("");
     setRememberMe(false);
     setMessage("");
+    setSavedAccounts(getSavedAccountNames());
   };
 
   const handleSubmit = async (event) => {
@@ -156,6 +164,31 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
             </Typography>
             <Box component="form" onSubmit={handleSubmit} className="auth-form">
               <Stack spacing={2}>
+                {!isSignup && savedAccounts.length > 0 && (
+                  <Box className="saved-accounts">
+                    <Typography className="saved-accounts-title">
+                      {text.savedAccountsTitle}
+                    </Typography>
+                    <Box className="saved-accounts-list">
+                      {savedAccounts.map((accountName) => (
+                        <Button
+                          key={accountName}
+                          type="button"
+                          className="saved-account-button"
+                          onClick={() => {
+                            setName(accountName);
+                            setPassword("");
+                            setMessage("");
+                            requestAnimationFrame(() => passwordInputRef.current?.focus());
+                          }}
+                          aria-label={`${text.useAccount}: ${accountName}`}
+                        >
+                          {accountName}
+                        </Button>
+                      ))}
+                    </Box>
+                  </Box>
+                )}
                 <TextField
                   label={text.fullName}
                   value={name}
@@ -169,6 +202,7 @@ function AuthPage({ language, onToggleLanguage, onLogin, onSignup }) {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
+                  inputRef={passwordInputRef}
                   autoComplete={isSignup ? "new-password" : "current-password"}
                   fullWidth
                   slotProps={{

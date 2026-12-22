@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Box, Paper, Typography } from "@mui/material";
+import { Box, Button, Paper, Typography } from "@mui/material";
 import AssessmentOutlined from "@mui/icons-material/AssessmentOutlined";
 import CreditCardOutlined from "@mui/icons-material/CreditCardOutlined";
 import DashboardOutlined from "@mui/icons-material/DashboardOutlined";
+import ExploreOutlined from "@mui/icons-material/ExploreOutlined";
+import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import SwapHoriz from "@mui/icons-material/SwapHoriz";
 import CardWorkspace from "./CardWorkspace.jsx";
 import DashboardSidebar from "./DashboardSidebar.jsx";
@@ -28,14 +30,16 @@ const pageText = {
     cardHolder: "CARD HOLDER",
     expires: "EXPIRES",
     yourName: "YOUR NAME",
-    secureTitle: "Your details are protected",
-    secureDescription: "Card information is encrypted and stored securely.",
+    secureTitle: "Demo preview only",
+    secureDescription: "Card details are not stored in this demo. Use a secure payment provider for real cards.",
     cardDetails: "Card details",
     cardInstructions: "Enter the details exactly as shown on your card.",
     nameOnCard: "Name on card",
     namePlaceholder: "e.g. Alex Morgan",
     cardCategory: "Card category",
-    selectCardCategory: "Select a card category",
+    cardTypeHint: "Swipe to choose the card you want to add.",
+    previousCardTypes: "Show previous card types",
+    nextCardTypes: "Show more card types",
     cardTypes: {
       debit: "Debit card",
       virtual: "Virtual card",
@@ -46,9 +50,9 @@ const pageText = {
     cardNumberPlaceholder: "0000 0000 0000 0000",
     expiryDate: "Expiry date",
     securityCode: "Security code",
-    saveCard: "Save this card for future payments",
+    saveCard: "Save this card for future payments (demo only)",
     missingCard: "Please complete all card details before continuing.",
-    cardSaved: "Your card details have been submitted successfully.",
+    cardSaved: "Demo only: card details were checked but not stored.",
     addCardButton: "Add card",
     terms: "By continuing, you agree to our card payment terms.",
     preferences: "PREFERENCES",
@@ -158,14 +162,16 @@ const pageText = {
     cardHolder: "MWENYE KADI",
     expires: "INAISHA",
     yourName: "JINA LAKO",
-    secureTitle: "Taarifa zako zinalindwa",
-    secureDescription: "Taarifa za kadi husimbwa na kuhifadhiwa kwa usalama.",
+    secureTitle: "Onyesho la mfano pekee",
+    secureDescription: "Taarifa za kadi hazihifadhiwi kwenye toleo hili. Tumia huduma salama ya malipo kwa kadi halisi.",
     cardDetails: "Taarifa za kadi",
     cardInstructions: "Weka taarifa kama zilivyo kwenye kadi yako.",
     nameOnCard: "Jina lililo kwenye kadi",
     namePlaceholder: "mf. Alex Morgan",
     cardCategory: "Aina ya kadi",
-    selectCardCategory: "Chagua aina ya kadi",
+    cardTypeHint: "Telezesha ili kuchagua aina ya kadi unayotaka kuongeza.",
+    previousCardTypes: "Onyesha aina za kadi zilizotangulia",
+    nextCardTypes: "Onyesha aina zaidi za kadi",
     cardTypes: {
       debit: "Kadi ya benki (Debit)",
       virtual: "Kadi pepe (Virtual)",
@@ -176,9 +182,9 @@ const pageText = {
     cardNumberPlaceholder: "0000 0000 0000 0000",
     expiryDate: "Tarehe ya mwisho",
     securityCode: "Nambari ya usalama",
-    saveCard: "Hifadhi kadi hii kwa malipo yajayo",
+    saveCard: "Hifadhi kadi hii kwa malipo yajayo (mfano pekee)",
     missingCard: "Tafadhali jaza taarifa zote za kadi kabla ya kuendelea.",
-    cardSaved: "Taarifa za kadi zimetumwa kikamilifu.",
+    cardSaved: "Toleo la mfano pekee: taarifa za kadi zimehakikiwa lakini hazijahifadhiwa.",
     addCardButton: "Ongeza kadi",
     terms: "Kwa kuendelea, unakubali masharti yetu ya malipo kwa kadi.",
     preferences: "MAPENDELEO",
@@ -362,6 +368,34 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
   const [withdrawal, setWithdrawal] = useState(emptyWithdrawal);
   const [receivedPayment, setReceivedPayment] = useState(emptyReceivedPayment);
 
+  const bottomNavItems = [
+    {
+      id: "home",
+      label: language === "sw" ? "Nyumbani" : "Home",
+      icon: <HomeOutlined />,
+      onClick: () => selectPage("Overview"),
+    },
+    {
+      id: "cards",
+      label: language === "sw" ? "Kadi" : "Cards",
+      icon: <CreditCardOutlined />,
+      onClick: () => selectPage("My Cards"),
+    },
+    {
+      id: "pay",
+      label: "Lipa Mkononi",
+      icon: <SwapHoriz />,
+      onClick: () => selectPage("Transactions", "moneyOut"),
+      featured: true,
+    },
+    {
+      id: "discover",
+      label: language === "sw" ? "Gundua" : "Discover",
+      icon: <ExploreOutlined />,
+      onClick: () => selectPage("Reports"),
+    },
+  ];
+
   const handleAddCard = (event) => {
     // Keep the browser from reloading the page when the form is submitted.
     event.preventDefault();
@@ -515,7 +549,28 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
           <Typography className="page-footer">© 2025 NMB Mkononi <span>•</span> {text.footer}</Typography>
         </Box>
       </Box>
+      <Box component="nav" className="mobile-bottom-nav" aria-label="Quick navigation">
+        {bottomNavItems.map((item) => {
+          const active =
+            (item.id === "home" && activePage === "Overview") ||
+            (item.id === "cards" && activePage === "My Cards") ||
+            (item.id === "pay" && activePage === "Transactions") ||
+            (item.id === "discover" && activePage === "Reports");
 
+          return (
+            <Button
+              key={item.id}
+              type="button"
+              className={`bottom-nav-item${active ? " bottom-nav-active" : ""}${item.featured ? " bottom-nav-featured" : ""}`}
+              onClick={item.onClick}
+              aria-current={active ? "page" : undefined}
+            >
+              <Box className="bottom-nav-icon">{item.icon}</Box>
+              <Typography component="span" className="bottom-nav-label">{item.label}</Typography>
+            </Button>
+          );
+        })}
+      </Box>
     </Box>
   );
 }
