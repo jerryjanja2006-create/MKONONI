@@ -1,12 +1,25 @@
-import { Alert, Box, Button, Paper, TextField, Typography } from "@mui/material";
+import { lazy, Suspense } from "react";
+import { Alert, Box, Button, Paper, Skeleton, TextField, Typography } from "@mui/material";
 import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWalletOutlined";
-import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
 import ChevronRight from "@mui/icons-material/ChevronRight";
-import CreditCardOutlined from "@mui/icons-material/CreditCardOutlined";
-import LightbulbOutlined from "@mui/icons-material/LightbulbOutlined";
 import PaymentsOutlined from "@mui/icons-material/PaymentsOutlined";
 import SwapHoriz from "@mui/icons-material/SwapHoriz";
-import TrendingDownOutlined from "@mui/icons-material/TrendingDownOutlined";
+
+const ReportsDashboard = lazy(() => import("./ReportsDashboard.jsx"));
+
+function ReportsLoadingState({ label }) {
+  return (
+    <Box className="card-workspace reports-dashboard" aria-busy="true" aria-label={label}>
+      <Skeleton variant="text" width="38%" height={42} animation={false} />
+      <Skeleton variant="rounded" height={76} animation={false} />
+      <Skeleton variant="rounded" height={206} animation={false} />
+      <Box className="reports-primary-grid">
+        <Skeleton variant="rounded" height={220} animation={false} />
+        <Skeleton variant="rounded" height={220} animation={false} />
+      </Box>
+    </Box>
+  );
+}
 
 function TransactionFieldGrid({ fields, values, onChange, className }) {
   return (
@@ -130,6 +143,7 @@ function MoneyOutRecordCard({ item, type, amountLabel, icon, fields }) {
 function FinanceWorkspace({
   view,
   text,
+  language,
   onSelectPage,
   receivedTransactions,
   transferTotal,
@@ -201,70 +215,6 @@ function FinanceWorkspace({
     0,
   );
 
-  const renderReports = () => {
-    const reportCards = [
-      { title: text.reportIncome, detail: text.reportIncomeDetail, icon: <AccountBalanceWalletOutlined />, style: "income", value: receivedTotal, mode: "received" },
-      { title: text.reportMoneyOut, detail: text.reportMoneyOutDetail, icon: <TrendingDownOutlined />, style: "money-out", mode: "moneyOut" },
-      { title: text.reportDebts, detail: text.reportDebtsDetail, icon: <CreditCardOutlined />, style: "debts" },
-      { title: text.reportExpenses, detail: text.reportExpensesDetail, icon: <PaymentsOutlined />, style: "expenses" },
-      { title: text.reportMonthly, detail: text.reportMonthlyDetail, icon: <CalendarMonthOutlined />, style: "monthly" },
-    ];
-
-    return (
-      <Box className="card-workspace">
-        <Box className="workspace-heading">
-          <Box>
-            <Typography className="eyebrow">{text.yourAccount}</Typography>
-            <Typography variant="h4" className="page-title">{text.nav.Reports}</Typography>
-            <Typography className="page-description">{text.reportDescription}</Typography>
-          </Box>
-        </Box>
-        <Box className="reports-grid">
-          {reportCards.map((card) => (
-            <Paper
-              key={card.style}
-              elevation={0}
-              component={card.mode ? "button" : "article"}
-              type={card.mode ? "button" : undefined}
-              role={card.mode ? "button" : undefined}
-              tabIndex={card.mode ? 0 : undefined}
-              onClick={card.mode ? () => onSelectPage("Transactions", card.mode) : undefined}
-              onKeyDown={card.mode ? (event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  onSelectPage("Transactions", card.mode);
-                }
-              } : undefined}
-              className={`report-card report-card-${card.style}${card.mode ? " report-card-clickable" : ""}`}
-              aria-label={card.mode === "received" ? text.receivedPayments : undefined}
-            >
-              <Box className="report-card-top">
-                <Box className="report-card-icon">{card.icon}</Box>
-                <Typography className="report-card-detail">{card.detail}</Typography>
-              </Box>
-              <Typography className="report-card-title">{card.title}</Typography>
-              <Typography className="report-card-value">TSh {card.value ?? 0}</Typography>
-              <Typography className="report-card-note">
-                {card.mode === "received" && receivedTransactions.length > 0
-                  ? `${receivedTransactions.length} ${text.receivedPayments.toLowerCase()}`
-                  : text.noRecords}
-              </Typography>
-            </Paper>
-          ))}
-          <Paper elevation={0} className="report-card report-card-highlights">
-            <Box className="report-card-top">
-              <Box className="report-card-icon"><LightbulbOutlined /></Box>
-              <Typography className="report-card-detail">{text.reportHighlightsDetail}</Typography>
-            </Box>
-            <Typography className="report-card-title">{text.reportHighlights}</Typography>
-            <Typography className="report-highlight-message">{text.noHighlights}</Typography>
-            <Typography className="report-card-note">{text.reportHint}</Typography>
-          </Paper>
-        </Box>
-      </Box>
-    );
-  };
-
   const renderReceivedPayments = () => (
     <Box className="card-workspace received-payment-workspace">
       <Box className="workspace-heading">
@@ -299,7 +249,9 @@ function FinanceWorkspace({
           <TransactionFieldGrid fields={receivedFields} values={receivedPayment} onChange={onReceivedChange} className="received-form-grid" />
           {notice && (
             <Alert severity={notice === "transactionSaved" ? "success" : "error"} onClose={onDismissNotice}>
-              {notice === "transactionSaved" ? text.transactionSaved : text.missingTransaction}
+              {notice === "transactionSaved"
+                ? text.transactionSaved
+                : notice === "invalidTransaction" ? text.invalidTransaction : text.missingTransaction}
             </Alert>
           )}
           <Button type="submit" variant="contained" className="add-card-button transaction-submit">{text.addTransaction}</Button>
@@ -386,7 +338,9 @@ function FinanceWorkspace({
             <TransactionFieldGrid fields={fields} values={form} onChange={onChange} className="money-out-form-grid" />
             {notice && (
               <Alert severity={notice === successNotice ? "success" : "error"} onClose={onDismissNotice}>
-                {notice === successNotice ? (isTransfer ? text.transferSaved : text.withdrawalSaved) : text.missingTransaction}
+                {notice === successNotice
+                  ? (isTransfer ? text.transferSaved : text.withdrawalSaved)
+                  : notice === "invalidTransaction" ? text.invalidTransaction : text.missingTransaction}
               </Alert>
             )}
             <Button type="submit" variant="contained" className="add-card-button transaction-submit">
@@ -417,7 +371,20 @@ function FinanceWorkspace({
     );
   };
 
-  if (view === "reports") return renderReports();
+  if (view === "reports") {
+    return (
+      <Suspense fallback={<ReportsLoadingState label={text.reports.loading} />}>
+        <ReportsDashboard
+          receivedTransactions={receivedTransactions}
+          transfers={transfers}
+          withdrawals={withdrawals}
+          language={language}
+          labels={text.reports}
+          onSelectPage={onSelectPage}
+        />
+      </Suspense>
+    );
+  }
   return view === "moneyOut" ? renderMoneyOut() : renderReceivedPayments();
 }
 
