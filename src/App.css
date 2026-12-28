@@ -326,7 +326,8 @@
 }
 
 .profile-dialog .MuiDialog-paper {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid rgba(220, 232, 227, 0.9);
   border-radius: 24px;
   background:
@@ -372,6 +373,7 @@
 }
 
 .profile-dialog-content.MuiDialogContent-root {
+  min-height: 0;
   padding: 8px 24px 18px;
 }
 
@@ -399,6 +401,7 @@
 }
 
 .profile-photo-copy {
+  flex: 1;
   min-width: 0;
 }
 
@@ -413,11 +416,13 @@
   color: #77888a;
   font-size: 10px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .profile-photo-actions {
   display: flex;
   flex-wrap: wrap;
+  min-width: 0;
   gap: 4px;
   margin-top: 6px;
 }
@@ -425,6 +430,7 @@
 .profile-photo-button.MuiButton-root,
 .profile-remove-photo.MuiButton-root {
   min-width: 0;
+  max-width: 100%;
   padding: 4px 7px;
   color: #17684f;
   font-size: 10px;
@@ -482,8 +488,13 @@
 }
 
 .profile-dialog-actions.MuiDialogActions-root {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   gap: 8px;
   padding: 12px 24px 22px;
+  border-top: 1px solid #edf2ef;
+  background: rgba(255, 255, 255, 0.97);
 }
 
 .profile-cancel-button.MuiButton-root,
@@ -502,6 +513,12 @@
 .profile-save-button.MuiButton-root {
   background: linear-gradient(135deg, #14745f, #0f5e4d);
   box-shadow: 0 8px 18px rgba(18, 107, 88, 0.18);
+}
+
+.profile-photo-preview .MuiAvatar-img,
+.profile-row .profile-avatar .MuiAvatar-img,
+.profile-trigger .topbar-avatar .MuiAvatar-img {
+  object-fit: contain;
 }
 
 .profile-save-button.MuiButton-root:hover {
@@ -530,6 +547,10 @@
 
   .profile-fields-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-photo-row {
+    align-items: flex-start;
   }
 
   .profile-field-name,
