@@ -1,23 +1,44 @@
-import { useRef } from "react";
 import {
   Alert,
   Box,
   Button,
   Checkbox,
   FormControlLabel,
-  IconButton,
   Paper,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
 import AddCardOutlined from "@mui/icons-material/AddCardOutlined";
-import ChevronLeft from "@mui/icons-material/ChevronLeft";
+import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWalletOutlined";
+import CardGiftcardOutlined from "@mui/icons-material/CardGiftcardOutlined";
+import CreditScoreOutlined from "@mui/icons-material/CreditScoreOutlined";
+import LockOutlined from "@mui/icons-material/LockOutlined";
+import PhoneIphoneOutlined from "@mui/icons-material/PhoneIphoneOutlined";
 import ChevronRight from "@mui/icons-material/ChevronRight";
+
+const cardCategoryIcons = {
+  debit: AccountBalanceWalletOutlined,
+  virtual: PhoneIphoneOutlined,
+  credit: CreditScoreOutlined,
+  prepaid: CardGiftcardOutlined,
+};
+
+function getCardNetwork(number) {
+  if (/^4/.test(number)) return "visa";
+  if (/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(number)) return "mastercard";
+  if (/^3[47]/.test(number)) return "amex";
+  if (/^(6011|65)/.test(number)) return "discover";
+  return "nmb";
+}
 
 function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
   const { name, setName, category, setCategory, number, setNumber, expiry, setExpiry, cvc, setCvc, saveCard, setSaveCard } = card;
-  const cardTypesRef = useRef(null);
+  const network = getCardNetwork(number);
+  const updateField = (setter, value) => {
+    setter(value);
+    if (notice) setNotice("");
+  };
 
   return (
     <Box className="card-workspace">
@@ -43,7 +64,7 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
               </Box>
             </Box>
             <Typography className="preview-number">
-              {number ? `••••  ••••  ••••  ${number.slice(-4)}` : "••••  ••••  ••••  ••••"}
+              {number ? number.replace(/(\d{4})(?=\d)/g, "$1 ") : "••••  ••••  ••••  ••••"}
             </Typography>
             <Box className="preview-details">
               <Box>
@@ -54,11 +75,13 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
                 <Typography className="preview-label">{text.expires}</Typography>
                 <Typography className="preview-value">{expiry || "MM/YY"}</Typography>
               </Box>
-              <Typography className="mastercard-mark" aria-label="Card network"><span /><span /></Typography>
+              <Box className={`card-network-mark network-${network}`} aria-label={`${network} card network`}>
+                {network === "mastercard" ? <><span /><span /></> : network.toUpperCase()}
+              </Box>
             </Box>
           </Box>
           <Box className="secure-note">
-            <Box className="secure-icon">✓</Box>
+            <Box className="secure-icon"><LockOutlined /></Box>
             <Box>
               <Typography fontWeight={700}>{text.secureTitle}</Typography>
               <Typography variant="body2" color="text.secondary">{text.secureDescription}</Typography>
@@ -77,7 +100,7 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
               label={text.nameOnCard}
               placeholder={text.namePlaceholder}
               value={name}
-              onChange={(event) => setName(event.target.value)}
+              onChange={(event) => updateField(setName, event.target.value)}
               autoComplete="cc-name"
             />
             <Box className="card-type-picker">
@@ -86,45 +109,28 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
                   <Typography className="card-type-picker-title">{text.cardCategory}</Typography>
                   <Typography className="card-type-picker-hint">{text.cardTypeHint}</Typography>
                 </Box>
-                <Box className="card-type-controls">
-                  <IconButton
-                    aria-label={text.previousCardTypes}
-                    onClick={() => cardTypesRef.current?.scrollBy({ left: -180, behavior: "smooth" })}
-                    size="small"
-                  >
-                    <ChevronLeft />
-                  </IconButton>
-                  <IconButton
-                    aria-label={text.nextCardTypes}
-                    onClick={() => cardTypesRef.current?.scrollBy({ left: 180, behavior: "smooth" })}
-                    size="small"
-                  >
-                    <ChevronRight />
-                  </IconButton>
-                </Box>
               </Box>
               <Box
-                className="card-type-carousel"
-                ref={cardTypesRef}
+                className="card-type-grid"
                 role="group"
                 aria-label={text.cardCategory}
               >
-                {Object.entries(text.cardTypes).map(([value, label]) => (
-                  <Button
-                    key={value}
-                    type="button"
-                    className={`card-type-option card-type-option-${value}${category === value ? " is-selected" : ""}`}
-                    onClick={() => setCategory(value)}
-                    aria-pressed={category === value}
-                  >
-                    <span className="card-type-mini-card" aria-hidden="true">
-                      <span />
-                      <span />
-                    </span>
-                    <span className="card-type-option-label">{label}</span>
-                    <span className="card-type-option-mark">{category === value ? "✓" : ""}</span>
-                  </Button>
-                ))}
+                {Object.entries(text.cardTypes).map(([value, label]) => {
+                  const CategoryIcon = cardCategoryIcons[value];
+                  return (
+                    <Button
+                      key={value}
+                      type="button"
+                      className={`card-type-option card-type-option-${value}${category === value ? " is-selected" : ""}`}
+                      onClick={() => updateField(setCategory, value)}
+                      aria-pressed={category === value}
+                    >
+                      <CategoryIcon className="card-type-option-icon" aria-hidden="true" />
+                      <span className="card-type-option-label">{label}</span>
+                      <span className="card-type-option-mark" aria-hidden="true">{category === value ? "✓" : ""}</span>
+                    </Button>
+                  );
+                })}
               </Box>
             </Box>
             <TextField
@@ -132,8 +138,10 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
               label={text.cardNumber}
               placeholder={text.cardNumberPlaceholder}
               value={number.replace(/(\d{4})(?=\d)/g, "$1 ")}
-              onChange={(event) => setNumber(event.target.value.replace(/\D/g, "").slice(0, 19))}
-              slotProps={{ htmlInput: { inputMode: "numeric", autoComplete: "cc-number" } }}
+              onChange={(event) => updateField(setNumber, event.target.value.replace(/\D/g, "").slice(0, 19))}
+              error={notice === "invalidCardNumber"}
+              helperText={notice === "invalidCardNumber" ? text.invalidCardNumber : undefined}
+              slotProps={{ htmlInput: { inputMode: "numeric", autoComplete: "cc-number", maxLength: 23 } }}
             />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
               <TextField
@@ -141,8 +149,13 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
                 label={text.expiryDate}
                 placeholder="MM/YY"
                 value={expiry}
-                onChange={(event) => setExpiry(event.target.value)}
-                slotProps={{ htmlInput: { autoComplete: "cc-exp" } }}
+                onChange={(event) => {
+                  const digits = event.target.value.replace(/\D/g, "").slice(0, 4);
+                  updateField(setExpiry, digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits);
+                }}
+                error={notice === "invalidExpiry"}
+                helperText={notice === "invalidExpiry" ? text.invalidExpiry : undefined}
+                slotProps={{ htmlInput: { inputMode: "numeric", autoComplete: "cc-exp", maxLength: 5 } }}
               />
               <TextField
                 fullWidth
@@ -150,15 +163,17 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
                 placeholder="CVC"
                 type="password"
                 value={cvc}
-                onChange={(event) => setCvc(event.target.value.replace(/\D/g, "").slice(0, 4))}
-                slotProps={{ htmlInput: { inputMode: "numeric", autoComplete: "cc-csc" } }}
+                onChange={(event) => updateField(setCvc, event.target.value.replace(/\D/g, "").slice(0, 4))}
+                error={notice === "invalidCvc"}
+                helperText={notice === "invalidCvc" ? text.invalidCvc : undefined}
+                slotProps={{ htmlInput: { inputMode: "numeric", autoComplete: "cc-csc", maxLength: 4 } }}
               />
             </Stack>
             <FormControlLabel
               control={
                 <Checkbox
                   checked={saveCard}
-                  onChange={(event) => setSaveCard(event.target.checked)}
+                  onChange={(event) => updateField(setSaveCard, event.target.checked)}
                   sx={{ color: "#126b58", "&.Mui-checked": { color: "#126b58" } }}
                 />
               }
@@ -167,7 +182,7 @@ function CardWorkspace({ text, card, notice, setNotice, onSubmit, onBack }) {
             />
             {notice && (
               <Alert severity={notice === "cardSaved" ? "success" : "error"} onClose={() => setNotice("")}>
-                {notice === "cardSaved" ? text.cardSaved : text.missingCard}
+                {notice === "cardSaved" ? text.cardSaved : text[notice] || text.missingCard}
               </Alert>
             )}
             <Box className="card-form-footer">

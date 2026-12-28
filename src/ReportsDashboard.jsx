@@ -420,6 +420,7 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
   const dateRangeLabel = range
     ? `${formatDate(range.start, language)} - ${formatDate(range.end, language)}`
     : "";
+  const reportAnimationKey = `${period}-${customStart}-${customEnd}`;
   const cardIcon = {
     received: <AccountBalanceWalletOutlined />,
     transfer: <SwapHoriz />,
@@ -490,7 +491,11 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
         {exportStatus === "exportFailed" && <Alert severity="error">{labels.exportFailed}</Alert>}
       </Box>
 
-      <Paper elevation={0} className="reports-overview-panel">
+      <Paper
+        elevation={0}
+        className="reports-overview-panel"
+        key={`${reportAnimationKey}-overview`}
+      >
         <Box className="reports-overview-heading">
           <Box>
             <Typography className="reports-section-eyebrow">{labels.financialOverview}</Typography>
@@ -524,7 +529,11 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
       </Paper>
 
       <Box className="reports-primary-grid">
-        <Paper elevation={0} className="reports-analytics-card reports-income-card">
+        <Paper
+          elevation={0}
+          className="reports-analytics-card reports-income-card"
+          key={`${reportAnimationKey}-income`}
+        >
           <Box className="reports-card-heading">
             <Box className="reports-card-icon"><AccountBalanceWalletOutlined /></Box>
             <Box>
@@ -547,7 +556,11 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
           </Box>
         </Paper>
 
-        <Paper elevation={0} className="reports-analytics-card reports-outflow-card">
+        <Paper
+          elevation={0}
+          className="reports-analytics-card reports-outflow-card"
+          key={`${reportAnimationKey}-outflow`}
+        >
           <Box className="reports-card-heading">
             <Box className="reports-card-icon"><TrendingDownOutlined /></Box>
             <Box>
@@ -581,7 +594,11 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
       </Box>
 
       <Box className="reports-secondary-grid">
-        <Paper elevation={0} className="reports-analytics-card reports-spending-card">
+        <Paper
+          elevation={0}
+          className="reports-analytics-card reports-spending-card"
+          key={`${reportAnimationKey}-spending`}
+        >
           <Box className="reports-section-heading">
             <Box className="reports-card-icon reports-icon-muted"><AssessmentOutlined /></Box>
             <Box>
@@ -596,7 +613,11 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
           </Box>
         </Paper>
 
-        <Paper elevation={0} className="reports-analytics-card reports-trend-card">
+        <Paper
+          elevation={0}
+          className="reports-analytics-card reports-trend-card"
+          key={`${reportAnimationKey}-trend-card`}
+        >
           <Box className="reports-section-heading">
             <Box className="reports-card-icon reports-icon-muted"><CalendarMonthOutlined /></Box>
             <Box>
@@ -613,6 +634,7 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
           ) : (
             <Box
               className="reports-trend-chart"
+              key={`${period}-${localDateKey(range.start)}-${localDateKey(range.end)}-trend`}
               role="img"
               aria-label={labels.trendAccessibleDescription}
             >
@@ -641,7 +663,11 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
       </Box>
 
       <Box className="reports-secondary-grid reports-bottom-grid">
-        <Paper elevation={0} className="reports-analytics-card reports-activity-card">
+        <Paper
+          elevation={0}
+          className="reports-analytics-card reports-activity-card"
+          key={`${reportAnimationKey}-activity-card`}
+        >
           <Box className="reports-section-heading">
             <Box className="reports-card-icon reports-icon-muted"><SwapHoriz /></Box>
             <Box>
@@ -657,7 +683,12 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
           {activityCounts === 0 ? (
             <Box className="reports-chart-empty">{labels.noActivity}</Box>
           ) : (
-            <Box className="reports-activity-chart" role="img" aria-label={labels.activityAccessibleDescription}>
+            <Box
+              className="reports-activity-chart"
+              key={`${period}-${localDateKey(range.start)}-${localDateKey(range.end)}-activity`}
+              role="img"
+              aria-label={labels.activityAccessibleDescription}
+            >
               {activityDays.map((day) => (
                 <Box className="reports-activity-column" key={localDateKey(day.date)}>
                   <Typography>{day.count || ""}</Typography>
@@ -673,7 +704,11 @@ function ReportsDashboard({ receivedTransactions, transfers, withdrawals, langua
           )}
         </Paper>
 
-        <Paper elevation={0} className="reports-analytics-card reports-recent-card">
+        <Paper
+          elevation={0}
+          className="reports-analytics-card reports-recent-card"
+          key={`${reportAnimationKey}-recent`}
+        >
           <Box className="reports-section-heading reports-recent-heading">
             <Box>
               <Typography className="reports-section-title">{labels.recentTransactions}</Typography>

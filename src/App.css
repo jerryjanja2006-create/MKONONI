@@ -349,7 +349,7 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding-bottom: 82px;
+  padding-bottom: 0;
 }
 
 .mobile-bottom-nav {
@@ -358,7 +358,7 @@
   right: 28px;
   bottom: 18px;
   left: 276px;
-  display: grid;
+  display: none;
   grid-template-columns: repeat(4, minmax(88px, 1fr));
   max-width: 620px;
   min-height: 68px;
@@ -650,6 +650,70 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  animation: cardWorkspaceEnter 360ms ease-out both;
+}
+
+@keyframes card-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-preview-enter {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-12deg) translateY(28px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(2deg) translateY(-4px) scale(1.01);
+  }
+  100% {
+    transform: perspective(900px) rotateY(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes card-light-sweep {
+  0% {
+    transform: translateX(-220%) rotate(18deg);
+  }
+  35%, 100% {
+    transform: translateX(260%) rotate(18deg);
+  }
+}
+
+@keyframes card-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.06);
+  }
+}
+
+@keyframes card-chip-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 219, 120, 0);
+  }
+  50% {
+    box-shadow: 0 0 18px 2px rgba(255, 219, 120, 0.24);
+  }
+}
+
+@keyframes cardWorkspaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .workspace-heading {
@@ -682,6 +746,12 @@
   font-size: 13px;
 }
 
+.card-workspace .eyebrow,
+.card-workspace .page-title,
+.card-workspace .form-heading .MuiTypography-h6 {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
 .back-button.MuiButton-root {
   color: #587078;
   font-size: 12px;
@@ -695,44 +765,86 @@
 
 .add-card-panel.MuiPaper-root {
   display: grid;
-  flex: 1;
-  grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr);
-  gap: clamp(28px, 6vw, 90px);
-  min-height: 470px;
-  padding: clamp(28px, 5vw, 64px);
-  border: 1px solid #e8eeee;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 9px 28px rgba(32, 63, 71, 0.035);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 54px);
+  min-height: 0;
+  padding: clamp(24px, 3.2vw, 44px);
+  border: 1px solid rgba(220, 232, 227, 0.82);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(213, 239, 228, 0.82), transparent 31%),
+    radial-gradient(circle at 92% 92%, rgba(230, 238, 250, 0.72), transparent 34%),
+    rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 60px rgba(24, 67, 55, 0.09), inset 0 1px rgba(255, 255, 255, 0.9);
+  animation: card-panel-enter 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .card-preview-column {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 6px;
+  perspective: 1000px;
 }
 
 .card-preview {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  min-height: 214px;
+  width: 100%;
+  min-height: 220px;
+  max-height: 270px;
   flex-direction: column;
   justify-content: space-between;
-  padding: 24px 25px 20px;
+  aspect-ratio: 1.586 / 1;
+  padding: clamp(22px, 2.5vw, 30px);
   overflow: hidden;
-  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 24px;
   color: #fff;
   background:
-    radial-gradient(ellipse at 87% 14%, rgba(137, 195, 255, 0.24) 0, transparent 37%),
-    radial-gradient(ellipse at 4% 100%, rgba(0, 22, 82, 0.28) 0, transparent 52%),
-    linear-gradient(135deg, #2376c9, #0b3f86);
-  box-shadow: 0 20px 36px rgba(18, 82, 150, 0.24);
+    radial-gradient(ellipse at 88% 8%, rgba(157, 238, 202, 0.32) 0, transparent 38%),
+    radial-gradient(ellipse at 4% 100%, rgba(0, 33, 35, 0.42) 0, transparent 54%),
+    linear-gradient(135deg, #16866f, #073e3b 84%);
+  box-shadow: 0 24px 44px rgba(7, 74, 62, 0.25), inset 0 1px rgba(255, 255, 255, 0.18);
+  transition: background 420ms ease, box-shadow 420ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  animation: card-preview-enter 1300ms 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-preview::before {
+  position: absolute;
+  z-index: 3;
+  top: -35%;
+  left: -30%;
+  width: 28%;
+  height: 170%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  content: "";
+  pointer-events: none;
+  transform: rotate(18deg);
+  animation: card-light-sweep 7s 1.8s ease-in-out infinite;
+}
+
+.card-preview::after {
+  position: absolute;
+  z-index: -1;
+  right: -54px;
+  bottom: -132px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.035), 0 0 0 52px rgba(255, 255, 255, 0.025);
+  content: "";
 }
 
 .card-preview-debit {
   background:
-    radial-gradient(ellipse at 87% 14%, rgba(147, 255, 219, 0.22) 0, transparent 37%),
-    linear-gradient(135deg, #1d9a83, #075747);
-  box-shadow: 0 20px 36px rgba(7, 87, 71, 0.22);
+    radial-gradient(ellipse at 88% 8%, rgba(157, 238, 202, 0.32) 0, transparent 38%),
+    linear-gradient(135deg, #16866f, #073e3b 84%);
+  box-shadow: 0 30px 52px rgba(7, 74, 62, 0.28), inset 0 1px rgba(255, 255, 255, 0.22);
 }
 
 .card-preview-virtual {
@@ -756,6 +868,11 @@
   box-shadow: 0 20px 36px rgba(159, 59, 76, 0.22);
 }
 
+.card-preview:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-2deg) scale(1.012);
+  box-shadow: 0 34px 58px rgba(7, 74, 62, 0.3);
+}
+
 .card-preview-top {
   display: flex;
   align-items: center;
@@ -771,6 +888,7 @@
   border: 1px solid rgba(255, 255, 255, 0.67);
   border-radius: 6px;
   background: linear-gradient(135deg, #e1d39c, #bba964);
+  animation: card-chip-pulse 4.5s ease-in-out infinite;
 }
 
 .chip-mark span:first-child {
@@ -823,10 +941,15 @@
 }
 
 .preview-number {
+  max-width: 100%;
   margin-top: 19px;
+  overflow: hidden;
   font-family: "Courier New", monospace;
-  font-size: 19px;
-  letter-spacing: 1.8px;
+  font-size: clamp(15px, 1.55vw, 20px);
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-overflow: clip;
+  white-space: nowrap;
 }
 
 .preview-details {
@@ -854,28 +977,54 @@
   text-transform: uppercase;
 }
 
-.mastercard-mark {
+.card-network-mark {
   display: flex;
+  min-width: 50px;
+  height: 30px;
+  align-items: center;
+  justify-content: flex-end;
   margin-left: 2px;
+  color: #fff;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.5px;
 }
 
-.mastercard-mark span {
-  width: 20px;
-  height: 20px;
+.card-network-mark.network-mastercard {
+  min-width: 48px;
+}
+
+.card-network-mark.network-mastercard span {
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: #e55043;
+  background: #eb5545;
 }
 
-.mastercard-mark span + span {
-  margin-left: -8px;
-  background: rgba(255, 190, 62, 0.92);
+.card-network-mark.network-mastercard span + span {
+  margin-left: -9px;
+  background: rgba(255, 190, 62, 0.94);
+  mix-blend-mode: screen;
+}
+
+.card-network-mark.network-amex,
+.card-network-mark.network-discover,
+.card-network-mark.network-nmb {
+  font-size: 11px;
 }
 
 .secure-note {
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  padding: 19px 2px 0;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e6eeeb;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 22px rgba(38, 80, 68, 0.055);
+  backdrop-filter: blur(10px);
 }
 
 .secure-icon {
@@ -887,8 +1036,11 @@
   border-radius: 50%;
   color: #177359;
   background: #e8f5ef;
-  font-size: 13px;
-  font-weight: 800;
+}
+
+.secure-icon svg {
+  width: 16px;
+  height: 16px;
 }
 
 .secure-note .MuiTypography-root {
@@ -911,6 +1063,23 @@
   margin-bottom: 22px;
 }
 
+.form-heading {
+  position: relative;
+  padding-left: 15px;
+}
+
+.form-heading::before {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2e9c7c, #b9dfce);
+  content: "";
+  animation: card-orb-drift 5s ease-in-out infinite;
+}
+
 .form-heading .MuiTypography-h6 {
   color: #1d3943;
   font-size: 17px;
@@ -926,9 +1095,10 @@
 }
 
 .card-form .MuiOutlinedInput-root {
-  border-radius: 8px;
-  background: #fff;
-  font-size: 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  transition: box-shadow 220ms ease, background-color 220ms ease, transform 220ms ease;
 }
 
 .card-form .MuiOutlinedInput-notchedOutline {
@@ -939,9 +1109,20 @@
   border-color: #9ab8ad;
 }
 
+.card-form .MuiOutlinedInput-root.Mui-focused {
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(22, 132, 109, 0.08), 0 0 0 3px rgba(22, 132, 109, 0.1);
+  transform: translateY(-1px);
+}
+
+.card-form .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-width: 1px;
+  border-color: #16846d;
+}
+
 .card-form .MuiInputBase-input {
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: 15px;
+  padding-bottom: 15px;
 }
 
 .card-type-picker {
@@ -968,65 +1149,43 @@
   font-size: 10px;
 }
 
-.card-type-controls {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 3px;
-}
-
-.card-type-controls .MuiIconButton-root {
-  width: 29px;
-  height: 29px;
-  border: 1px solid #e3eaea;
-  color: #42645d;
-}
-
-.card-type-controls .MuiSvgIcon-root {
-  width: 18px;
-}
-
-.card-type-carousel {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 2px 2px 8px;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: #c5d8d1 transparent;
-  scrollbar-width: thin;
+.card-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
 }
 
 .card-type-option.MuiButton-root {
   position: relative;
   display: flex;
-  min-width: 112px;
-  min-height: 92px;
-  flex: 0 0 112px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid #e3eaea;
-  border-radius: 11px;
+  min-width: 0;
+  min-height: 64px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 1px solid #e3ece8;
+  border-radius: 16px;
   color: #4b6067;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.82);
   text-align: left;
   text-transform: none;
-  scroll-snap-align: start;
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  transition: border-color 220ms ease, box-shadow 220ms ease, color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-type-option.MuiButton-root:hover {
   border-color: #9ab8ad;
   background: #f9fcfb;
-  transform: translateY(-1px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(30, 89, 73, 0.07);
 }
 
 .card-type-option.MuiButton-root.is-selected {
   border-color: #16846d;
-  box-shadow: 0 0 0 2px rgba(22, 132, 109, 0.12);
-  background: #f3faf7;
+  color: #126b58;
+  box-shadow: 0 0 0 2px rgba(22, 132, 109, 0.1), 0 9px 20px rgba(22, 132, 109, 0.11);
+  background: linear-gradient(135deg, #eff8f4, #f8fcfa);
+  transform: translateY(-2px);
 }
 
 .card-type-option.MuiButton-root:focus-visible {
@@ -1034,67 +1193,36 @@
   outline-offset: 2px;
 }
 
-.card-type-mini-card {
-  position: relative;
-  display: block;
-  width: 40px;
-  height: 26px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: linear-gradient(135deg, #2376c9, #0b3f86);
+.card-type-option-icon.MuiSvgIcon-root {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  color: #748780;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
-.card-type-option-debit .card-type-mini-card {
-  background: linear-gradient(135deg, #1d9a83, #075747);
-}
-
-.card-type-option-virtual .card-type-mini-card {
-  background: linear-gradient(135deg, #7951cf, #352166);
-}
-
-.card-type-option-credit .card-type-mini-card {
-  background: linear-gradient(135deg, #45444b, #171820);
-}
-
-.card-type-option-prepaid .card-type-mini-card {
-  background: linear-gradient(135deg, #e47b58, #9f3b4c);
-}
-
-.card-type-mini-card span:first-child {
-  position: absolute;
-  top: 8px;
-  left: 7px;
-  width: 8px;
-  height: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 2px;
-}
-
-.card-type-mini-card span:last-child {
-  position: absolute;
-  right: 6px;
-  bottom: 5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.7);
+.card-type-option.MuiButton-root.is-selected .card-type-option-icon {
+  color: #16846d;
+  transform: scale(1.05);
 }
 
 .card-type-option-label {
-  overflow: hidden;
   max-width: 100%;
-  font-size: 10px;
+  overflow: hidden;
+  font-size: 11px;
   font-weight: 650;
   line-height: 1.3;
-  text-overflow: ellipsis;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .card-type-option-mark {
   position: absolute;
   top: 7px;
-  right: 8px;
+  right: 10px;
   color: #14745f;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
 }
 
@@ -1108,19 +1236,21 @@
 }
 
 .add-card-button.MuiButton-root {
-  min-height: 47px;
+  min-height: 50px;
   gap: 9px;
-  border-radius: 8px;
-  background: #126b58;
-  box-shadow: 0 8px 18px rgba(18, 107, 88, 0.20);
-  font-size: 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #14745f 0%, #0f5e4d 58%, #0b4b40 100%);
+  box-shadow: 0 12px 24px rgba(18, 107, 88, 0.24);
+  font-size: 14px;
   font-weight: 700;
   text-transform: none;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, background 220ms ease;
 }
 
 .add-card-button.MuiButton-root:hover {
-  background: #0e5848;
-  box-shadow: 0 8px 18px rgba(14, 88, 72, 0.24);
+  background: linear-gradient(135deg, #0f6855, #0c5143);
+  box-shadow: 0 16px 30px rgba(14, 88, 72, 0.28);
+  transform: translateY(-3px) scale(1.008);
 }
 
 .add-card-button svg {
@@ -2162,18 +2292,35 @@
   }
 }
 
+@media (max-width: 900px) {
+  .add-card-panel.MuiPaper-root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .card-preview-column {
+    width: min(100%, 470px);
+    justify-self: center;
+  }
+
+  .card-form {
+    max-width: 560px;
+  }
+}
+
 @media (max-width: 760px) {
   .card-form .MuiOutlinedInput-root {
     font-size: 16px;
   }
 
   .dashboard-main {
-    padding-bottom: 92px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
 
   .mobile-bottom-nav {
+    display: grid;
     right: 12px;
-    bottom: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
     left: 12px;
     width: auto;
     max-width: 520px;
@@ -2369,10 +2516,6 @@
     min-height: 195px;
   }
 
-  .secure-note {
-    display: none;
-  }
-
   .card-form {
     max-width: none;
     min-width: 0;
@@ -2520,6 +2663,16 @@
     padding: 0 12px;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .card-workspace,
+    .card-preview,
+    .card-type-option.MuiButton-root,
+    .add-card-button.MuiButton-root {
+      animation: none;
+      transition: none;
+    }
+  }
+
   .breadcrumb {
     gap: 4px;
   }
@@ -2658,8 +2811,95 @@
   gap: 20px;
 }
 
+@keyframes reports-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reports-overview-shimmer {
+  from {
+    transform: translateX(-130%) rotate(12deg);
+  }
+  to {
+    transform: translateX(180%) rotate(12deg);
+  }
+}
+
+@keyframes reports-bar-grow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes reports-icon-breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes reports-row-enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reports-orbit-drift {
+  0% {
+    transform: translate3d(-8px, 8px, 0) scale(0.88);
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-8px, 8px, 0) scale(0.88);
+  }
+}
+
+@keyframes reports-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-18deg);
+  }
+  30%, 100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+@keyframes reports-value-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.025);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
 .reports-page-heading {
   margin-bottom: 0;
+  animation: reports-panel-enter 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reports-toolbar.MuiPaper-root,
@@ -2677,6 +2917,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px 17px;
+  animation: reports-panel-enter 1200ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reports-date-controls,
@@ -2747,11 +2988,21 @@
   background: #105941;
 }
 
+.reports-export-button.MuiButton-root {
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.reports-export-button.MuiButton-root:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(23, 104, 79, 0.12);
+}
+
 .reports-feedback:empty {
   display: none;
 }
 
 .reports-overview-panel.MuiPaper-root {
+  position: relative;
   padding: 23px;
   overflow: hidden;
   border: 1px solid rgba(200, 230, 215, 0.12);
@@ -2761,6 +3012,35 @@
     radial-gradient(circle at 92% 10%, rgba(128, 200, 166, 0.19), transparent 230px),
     linear-gradient(125deg, #123744 0%, #145443 100%);
   box-shadow: 0 16px 36px rgba(17, 61, 58, 0.14);
+  animation: reports-panel-enter 1400ms 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reports-overview-panel.MuiPaper-root::before {
+  content: "";
+  position: absolute;
+  top: -55%;
+  bottom: -55%;
+  left: 18%;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.055), transparent);
+  pointer-events: none;
+  animation: reports-overview-shimmer 12s 1.2s ease-in-out infinite;
+}
+
+.reports-overview-panel.MuiPaper-root::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  bottom: -86px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(181, 230, 202, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px rgba(181, 230, 202, 0.025),
+    0 0 0 44px rgba(181, 230, 202, 0.018);
+  pointer-events: none;
+  animation: reports-orbit-drift 12s ease-in-out infinite;
 }
 
 .reports-overview-heading {
@@ -2807,6 +3087,48 @@
   border: 1px solid rgba(225, 245, 236, 0.12);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.055);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+  animation: reports-panel-enter 900ms 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.overview-metric {
+  position: relative;
+  overflow: hidden;
+}
+
+.overview-metric::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  width: 36%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  pointer-events: none;
+  transform: skewX(-18deg);
+  animation: reports-sweep 9s 2.5s ease-in-out infinite;
+}
+
+.overview-metric:nth-child(2) {
+  animation-delay: 760ms;
+}
+
+.overview-metric:nth-child(3) {
+  animation-delay: 920ms;
+}
+
+.overview-metric:nth-child(4) {
+  animation-delay: 1080ms;
+}
+
+.overview-metric:nth-child(5) {
+  animation-delay: 1240ms;
+}
+
+.overview-metric:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225, 245, 236, 0.24);
+  background: rgba(255, 255, 255, 0.095);
 }
 
 .overview-metric > .MuiTypography-root,
@@ -2857,7 +3179,7 @@
   position: relative;
   padding: 20px;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-  animation: report-card-enter 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: report-card-enter 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reports-analytics-card.MuiPaper-root:hover {
@@ -2866,24 +3188,45 @@
   box-shadow: 0 14px 30px rgba(28, 57, 61, 0.085);
 }
 
+.reports-analytics-card.MuiPaper-root {
+  overflow: hidden;
+}
+
+.reports-analytics-card.MuiPaper-root::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -38%;
+  width: 26%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  pointer-events: none;
+  transform: skewX(-18deg);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.reports-analytics-card.MuiPaper-root:hover::after {
+  opacity: 1;
+  animation: reports-sweep 1800ms ease-out;
+}
+
 .reports-primary-grid > .reports-analytics-card:nth-child(2) {
-  animation-delay: 700ms;
+  animation-delay: 240ms;
 }
 
 .reports-secondary-grid:not(.reports-bottom-grid) > .reports-analytics-card:nth-child(1) {
-  animation-delay: 1400ms;
+  animation-delay: 420ms;
 }
 
 .reports-secondary-grid:not(.reports-bottom-grid) > .reports-analytics-card:nth-child(2) {
-  animation-delay: 2100ms;
+  animation-delay: 580ms;
 }
 
 .reports-bottom-grid > .reports-analytics-card:nth-child(1) {
-  animation-delay: 2800ms;
+  animation-delay: 740ms;
 }
 
 .reports-bottom-grid > .reports-analytics-card:nth-child(2) {
-  animation-delay: 3500ms;
+  animation-delay: 900ms;
 }
 
 .reports-card-heading,
@@ -2901,11 +3244,18 @@
   flex: 0 0 41px;
   place-items: center;
   border-radius: 13px;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  animation: reports-icon-breathe 5.8s ease-in-out infinite;
 }
 
 .reports-card-icon svg {
   width: 21px;
   height: 21px;
+}
+
+.reports-analytics-card:hover .reports-card-icon {
+  transform: translateY(-3px) rotate(-3deg);
+  box-shadow: 0 8px 16px rgba(28, 57, 61, 0.1);
 }
 
 .reports-income-card {
@@ -2948,6 +3298,7 @@
   font-weight: 800;
   letter-spacing: -1.2px;
   overflow-wrap: anywhere;
+  animation: reports-value-pop 1100ms 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reports-card-stats {
@@ -3029,6 +3380,34 @@
   padding: 29px 13px 19px;
   color: #718186;
   text-align: center;
+}
+
+.reports-spending-card {
+  background:
+    radial-gradient(circle at 92% 90%, rgba(83, 93, 176, 0.07), transparent 130px),
+    #fff;
+}
+
+.reports-spending-card .reports-empty-icon {
+  animation: reports-orbit-drift 7s ease-in-out infinite;
+}
+
+.reports-trend-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(39, 134, 103, 0.055), transparent 150px),
+    #fff;
+}
+
+.reports-activity-card {
+  background:
+    linear-gradient(135deg, rgba(238, 246, 243, 0.7), transparent 42%),
+    #fff;
+}
+
+.reports-recent-card {
+  background:
+    linear-gradient(145deg, rgba(245, 249, 248, 0.85), transparent 48%),
+    #fff;
 }
 
 .reports-empty-icon {
@@ -3143,6 +3522,13 @@
   width: min(13px, 38%);
   min-height: 0;
   border-radius: 4px 4px 1px 1px;
+  transform-origin: bottom;
+  animation: reports-bar-grow 1400ms 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reports-trend-column:nth-child(3n) .trend-income-bar,
+.reports-trend-column:nth-child(3n) .trend-outflow-bar {
+  animation-delay: 760ms;
 }
 
 .reports-trend-column > .MuiTypography-root {
@@ -3227,6 +3613,16 @@
   min-height: 0;
   border-radius: 7px 7px 2px 2px;
   background: linear-gradient(180deg, #77b89a, #278667);
+  transform-origin: bottom;
+  animation: reports-bar-grow 1400ms 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reports-activity-column:nth-child(2n) .activity-volume-bar {
+  animation-delay: 760ms;
+}
+
+.reports-activity-column:nth-child(3n) .activity-volume-bar {
+  animation-delay: 940ms;
 }
 
 .reports-activity-column > .MuiTypography-root:last-child {
@@ -3261,7 +3657,14 @@
   gap: 10px;
   padding: 11px 0;
   border-bottom: 1px solid #edf1ef;
+  animation: reports-row-enter 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+.reports-transaction-row:nth-child(2) { animation-delay: 140ms; }
+.reports-transaction-row:nth-child(3) { animation-delay: 280ms; }
+.reports-transaction-row:nth-child(4) { animation-delay: 420ms; }
+.reports-transaction-row:nth-child(5) { animation-delay: 560ms; }
+.reports-transaction-row:nth-child(n+6) { animation-delay: 700ms; }
 
 .reports-transaction-row:last-child {
   border-bottom: 0;
@@ -3415,6 +3818,33 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .reports-page-heading,
+  .reports-toolbar,
+  .reports-overview-panel.MuiPaper-root,
+  .reports-overview-panel.MuiPaper-root::before,
+  .reports-overview-panel.MuiPaper-root::after,
+  .overview-metric,
+  .overview-metric::before,
+  .reports-analytics-card,
+  .reports-analytics-card.MuiPaper-root::after,
+  .reports-card-icon,
+  .reports-card-total,
+  .reports-spending-card .reports-empty-icon,
+  .reports-trend-bars i,
+  .activity-volume-bar,
+  .reports-transaction-row {
+    animation: none !important;
+  }
+
+  .overview-metric,
+  .reports-analytics-card,
+  .reports-export-button.MuiButton-root,
+  .reports-card-icon {
+    transition: none;
+  }
+}
+
 @media (max-width: 420px) {
   .reports-overview-panel {
     padding: 17px 14px;
@@ -3461,6 +3891,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .card-workspace,
+  .add-card-panel.MuiPaper-root,
+  .card-preview,
+  .card-preview::before,
+  .chip-mark,
+  .form-heading::before,
+  .card-type-option.MuiButton-root,
+  .add-card-button.MuiButton-root {
+    animation: none !important;
+    transition: none;
+  }
+
   .reports-grid > .report-card.MuiPaper-root {
     animation: none;
     opacity: 1;

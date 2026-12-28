@@ -37,7 +37,7 @@ const pageText = {
     nameOnCard: "Name on card",
     namePlaceholder: "e.g. Alex Morgan",
     cardCategory: "Card category",
-    cardTypeHint: "Swipe to choose the card you want to add.",
+    cardTypeHint: "Choose a card type to preview your card.",
     previousCardTypes: "Show previous card types",
     nextCardTypes: "Show more card types",
     cardTypes: {
@@ -52,6 +52,9 @@ const pageText = {
     securityCode: "Security code",
     saveCard: "Save this card for future payments (demo only)",
     missingCard: "Please complete all card details before continuing.",
+    invalidCardNumber: "Enter a card number with 13 to 19 digits.",
+    invalidExpiry: "Enter a valid future expiry date in MM/YY format.",
+    invalidCvc: "Enter a security code with 3 or 4 digits.",
     cardSaved: "Demo only: card details were checked but not stored.",
     addCardButton: "Add card",
     terms: "By continuing, you agree to our card payment terms.",
@@ -250,7 +253,7 @@ const pageText = {
     nameOnCard: "Jina lililo kwenye kadi",
     namePlaceholder: "mf. Alex Morgan",
     cardCategory: "Aina ya kadi",
-    cardTypeHint: "Telezesha ili kuchagua aina ya kadi unayotaka kuongeza.",
+    cardTypeHint: "Chagua aina ya kadi ili kuona mwonekano wake.",
     previousCardTypes: "Onyesha aina za kadi zilizotangulia",
     nextCardTypes: "Onyesha aina zaidi za kadi",
     cardTypes: {
@@ -265,6 +268,9 @@ const pageText = {
     securityCode: "Nambari ya usalama",
     saveCard: "Hifadhi kadi hii kwa malipo yajayo (mfano pekee)",
     missingCard: "Tafadhali jaza taarifa zote za kadi kabla ya kuendelea.",
+    invalidCardNumber: "Weka nambari ya kadi yenye tarakimu 13 hadi 19.",
+    invalidExpiry: "Weka tarehe halali ya mwisho wa matumizi katika muundo wa MM/YY.",
+    invalidCvc: "Weka nambari ya usalama yenye tarakimu 3 au 4.",
     cardSaved: "Toleo la mfano pekee: taarifa za kadi zimehakikiwa lakini hazijahifadhiwa.",
     addCardButton: "Ongeza kadi",
     terms: "Kwa kuendelea, unakubali masharti yetu ya malipo kwa kadi.",
@@ -563,6 +569,30 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
     event.preventDefault();
     if (!accountName.trim() || !cardCategory || !cardNumber || !date.trim() || !cvc) {
       setNotice("missingCard");
+      return;
+    }
+    if (cardNumber.length < 13 || cardNumber.length > 19) {
+      setNotice("invalidCardNumber");
+      return;
+    }
+
+    const [expiryMonth, expiryYear] = date.split("/").map(Number);
+    const now = new Date();
+    const currentYear = now.getFullYear() % 100;
+    if (
+      date.length !== 5 ||
+      !Number.isInteger(expiryMonth) ||
+      !Number.isInteger(expiryYear) ||
+      expiryMonth < 1 ||
+      expiryMonth > 12 ||
+      expiryYear < currentYear ||
+      (expiryYear === currentYear && expiryMonth < now.getMonth() + 1)
+    ) {
+      setNotice("invalidExpiry");
+      return;
+    }
+    if (cvc.length < 3 || cvc.length > 4) {
+      setNotice("invalidCvc");
       return;
     }
 
