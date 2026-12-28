@@ -618,7 +618,6 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
   });
   const [profileSaveError, setProfileSaveError] = useState(false);
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
-  const [profileDialogKey, setProfileDialogKey] = useState(0);
   const profile = profileState.profile;
   const profileName = profile.displayName || name;
   const initials = (profileName.trim() || name.trim() || "?")
@@ -645,7 +644,7 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
   const [receivedPayment, setReceivedPayment] = useState(emptyReceivedPayment);
 
   const openProfile = () => {
-    setProfileDialogKey((current) => current + 1);
+    setProfileSaveError(false);
     setProfileDialogOpen(true);
   };
 
@@ -871,7 +870,6 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
           initials={initials}
           profile={profile}
           profileOpen={profileDialogOpen}
-          profileDialogKey={profileDialogKey}
           profileLoadError={profileState.loadError ? text.profile.loadError : ""}
           profileSaveError={profileSaveError ? text.profile.saveError : ""}
           onOpenProfile={openProfile}

@@ -68,6 +68,13 @@ function ProfileDialog({
   const [formError, setFormError] = useState("");
   const [isProcessingPhoto, setIsProcessingPhoto] = useState(false);
 
+  const closeDialog = (nextDraft = profile) => {
+    setDraft(nextDraft);
+    setPhotoError("");
+    setFormError("");
+    onClose();
+  };
+
   const updateField = (field) => (event) => {
     setDraft((current) => ({ ...current, [field]: event.target.value }));
     setFormError("");
@@ -108,13 +115,15 @@ function ProfileDialog({
       setFormError(text.ageInvalid);
       return;
     }
-    if (onSaveProfile({ ...draft, displayName })) onClose();
+    const nextProfile = { ...draft, displayName };
+    if (onSaveProfile(nextProfile)) closeDialog(nextProfile);
   };
 
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={() => closeDialog()}
+      transitionDuration={140}
       fullWidth
       maxWidth="sm"
       aria-labelledby="profile-dialog-title"
@@ -126,7 +135,7 @@ function ProfileDialog({
             <Typography className="profile-dialog-eyebrow">{text.eyebrow}</Typography>
             <Typography component="span" className="profile-dialog-heading">{text.title}</Typography>
           </Box>
-          <IconButton onClick={onClose} aria-label={text.close}>
+          <IconButton onClick={() => closeDialog()} aria-label={text.close}>
             <CloseOutlined />
           </IconButton>
         </DialogTitle>
@@ -233,7 +242,7 @@ function ProfileDialog({
           <Typography className="profile-storage-note">{text.storageNote}</Typography>
         </DialogContent>
         <DialogActions className="profile-dialog-actions">
-          <Button type="button" className="profile-cancel-button" onClick={onClose}>{text.cancel}</Button>
+          <Button type="button" className="profile-cancel-button" onClick={() => closeDialog()}>{text.cancel}</Button>
           <Button type="submit" variant="contained" className="profile-save-button">{text.save}</Button>
         </DialogActions>
       </Box>

@@ -26,7 +26,6 @@ function DashboardTopbar({
   initials,
   profile,
   profileOpen,
-  profileDialogKey,
   profileSaveError,
   profileLoadError,
   onOpenProfile,
@@ -168,7 +167,6 @@ function DashboardTopbar({
       </Box>
 
       <ProfileDialog
-        key={profileDialogKey}
         open={profileOpen}
         onClose={onCloseProfile}
         profile={profile}
