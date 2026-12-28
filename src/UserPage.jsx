@@ -218,6 +218,34 @@ const pageText = {
     welcomeBack: "Welcome back",
     personalAccount: "Personal account",
     signOut: "Sign out",
+    profile: {
+      editProfile: "Edit your profile",
+      title: "Your profile",
+      eyebrow: "ACCOUNT DETAILS",
+      close: "Close profile editor",
+      photo: "Profile photo",
+      photoHint: "JPG, PNG or WebP. Images are resized before saving.",
+      uploadPhoto: "Upload photo",
+      processingPhoto: "Preparing photo...",
+      removePhoto: "Remove",
+      fullName: "Full name",
+      age: "Age",
+      location: "Where you live",
+      locationPlaceholder: "City or region",
+      phone: "Phone number",
+      occupation: "Occupation",
+      about: "About you",
+      storageNote: "Saved only in this browser on this device. Not uploaded or synced. This display name does not change your sign-in name.",
+      cancel: "Cancel",
+      save: "Save profile",
+      nameRequired: "Enter a name to save your profile.",
+      ageInvalid: "Enter an age between 1 and 120, or leave it blank.",
+      unsupportedPhoto: "Choose a JPG, PNG or WebP image.",
+      photoTooLarge: "Choose an image smaller than 8 MB.",
+      photoProcessingFailed: "The image could not be prepared. Try another image.",
+      loadError: "Saved profile data could not be read. Saving will replace the invalid data.",
+      saveError: "The profile could not be saved in this browser. Check available storage and try again.",
+    },
     search: "Search...",
     searchNoResults: "No matching pages",
     openNavigation: "Open navigation",
@@ -434,6 +462,34 @@ const pageText = {
     welcomeBack: "Karibu tena",
     personalAccount: "Akaunti binafsi",
     signOut: "Toka",
+    profile: {
+      editProfile: "Hariri wasifu wako",
+      title: "Wasifu wako",
+      eyebrow: "TAARIFA ZA AKAUNTI",
+      close: "Funga kihariri cha wasifu",
+      photo: "Picha ya wasifu",
+      photoHint: "JPG, PNG au WebP. Picha hupunguzwa ukubwa kabla ya kuhifadhiwa.",
+      uploadPhoto: "Pakia picha",
+      processingPhoto: "Inaandaa picha...",
+      removePhoto: "Ondoa",
+      fullName: "Jina kamili",
+      age: "Umri",
+      location: "Mahali unapoishi",
+      locationPlaceholder: "Jiji au eneo",
+      phone: "Nambari ya simu",
+      occupation: "Kazi",
+      about: "Kuhusu wewe",
+      storageNote: "Huhifadhiwa kwenye kivinjari hiki tu, haupakiliwi wala kusawazishwa. Jina hili halibadilishi jina la kuingia.",
+      cancel: "Ghairi",
+      save: "Hifadhi wasifu",
+      nameRequired: "Weka jina ili kuhifadhi wasifu wako.",
+      ageInvalid: "Weka umri kati ya 1 na 120, au uache wazi.",
+      unsupportedPhoto: "Chagua picha ya JPG, PNG au WebP.",
+      photoTooLarge: "Chagua picha yenye ukubwa chini ya MB 8.",
+      photoProcessingFailed: "Picha haikuweza kutayarishwa. Jaribu picha nyingine.",
+      loadError: "Taarifa za wasifu hazikuweza kusomwa. Kuhifadhi kutabadilisha taarifa zilizoharibika.",
+      saveError: "Wasifu haukuweza kuhifadhiwa kwenye kivinjari hiki. Hakikisha nafasi ya kuhifadhi ipo kisha ujaribu tena.",
+    },
     search: "Tafuta...",
     searchNoResults: "Hakuna kurasa zinazolingana",
     openNavigation: "Fungua menyu ya urambazaji",
@@ -512,9 +568,61 @@ const emptyWithdrawal = {
   balance: "",
 };
 
+const profileStorageKey = (name) => `mkononi.profile.${encodeURIComponent(name.trim().toLowerCase())}`;
+
+function createDefaultProfile(name) {
+  return {
+    displayName: name,
+    age: "",
+    location: "",
+    phone: "",
+    occupation: "",
+    about: "",
+    avatar: "",
+  };
+}
+
+function readProfile(name) {
+  const saved = localStorage.getItem(profileStorageKey(name));
+  if (!saved) return createDefaultProfile(name);
+
+  const profile = JSON.parse(saved);
+  if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
+    throw new Error("Saved profile data has an invalid format.");
+  }
+
+  const stringValue = (value, fallback = "") => (
+    typeof value === "string" ? value : fallback
+  );
+  const avatar = stringValue(profile.avatar);
+  return {
+    displayName: stringValue(profile.displayName, name),
+    age: stringValue(profile.age, typeof profile.age === "number" ? String(profile.age) : ""),
+    location: stringValue(profile.location),
+    phone: stringValue(profile.phone),
+    occupation: stringValue(profile.occupation),
+    about: stringValue(profile.about),
+    avatar: /^data:image\/(jpeg|png|webp);base64,/.test(avatar) ? avatar : "",
+  };
+}
+
 function UserPage({ language, onToggleLanguage, name, onLogout }) {
   const text = pageText[language] || pageText.en;
-  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+  const [profileState, setProfileState] = useState(() => {
+    try {
+      return { profile: readProfile(name), loadError: false };
+    } catch (error) {
+      console.error("Profile data could not be loaded", error);
+      return { profile: createDefaultProfile(name), loadError: true };
+    }
+  });
+  const [profileSaveError, setProfileSaveError] = useState(false);
+  const [profileDialogOpen, setProfileDialogOpen] = useState(false);
+  const [profileDialogKey, setProfileDialogKey] = useState(0);
+  const profile = profileState.profile;
+  const profileName = profile.displayName || name;
+  const initials = (profileName.trim() || name.trim() || "?")
+    .split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   const [accountName, setAccountName] = useState("");
   const [cardCategory, setCardCategory] = useState("");
   const [cardNumber, setCardNumber] = useState("");
@@ -535,6 +643,24 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
   const [transfer, setTransfer] = useState(emptyTransfer);
   const [withdrawal, setWithdrawal] = useState(emptyWithdrawal);
   const [receivedPayment, setReceivedPayment] = useState(emptyReceivedPayment);
+
+  const openProfile = () => {
+    setProfileDialogKey((current) => current + 1);
+    setProfileDialogOpen(true);
+  };
+
+  const handleSaveProfile = (nextProfile) => {
+    try {
+      localStorage.setItem(profileStorageKey(name), JSON.stringify(nextProfile));
+      setProfileState({ profile: nextProfile, loadError: false });
+      setProfileSaveError(false);
+      return true;
+    } catch (error) {
+      console.error("Profile data could not be saved", error);
+      setProfileSaveError(true);
+      return false;
+    }
+  };
 
   const bottomNavItems = [
     {
@@ -721,8 +847,10 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
       <DashboardSidebar
         text={text}
         language={language}
-        name={name}
+        name={profileName}
         initials={initials}
+        profileImage={profile.avatar}
+        onOpenProfile={openProfile}
         navigationItems={navigationItems}
         activePage={activePage}
         onSelectPage={selectPage}
@@ -741,6 +869,14 @@ function UserPage({ language, onToggleLanguage, name, onLogout }) {
           navigationItems={navigationItems}
           searchablePages={searchablePages}
           initials={initials}
+          profile={profile}
+          profileOpen={profileDialogOpen}
+          profileDialogKey={profileDialogKey}
+          profileLoadError={profileState.loadError ? text.profile.loadError : ""}
+          profileSaveError={profileSaveError ? text.profile.saveError : ""}
+          onOpenProfile={openProfile}
+          onCloseProfile={() => setProfileDialogOpen(false)}
+          onSaveProfile={handleSaveProfile}
           onSelectPage={selectPage}
           onToggleLanguage={onToggleLanguage}
           onLogout={onLogout}

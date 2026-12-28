@@ -248,10 +248,26 @@
 
 .profile-row {
   display: flex;
+  width: 100%;
   align-items: center;
   gap: 10px;
   padding: 14px 6px 2px;
+  border: 0;
   border-top: 1px solid rgba(218, 234, 237, 0.13);
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  transition: background-color 180ms ease;
+}
+
+.profile-row:hover {
+  background: rgba(215, 241, 229, 0.07);
+}
+
+.profile-row:focus-visible {
+  outline: 2px solid #a9dec6;
+  outline-offset: -2px;
 }
 
 .profile-avatar-wrap {
@@ -284,6 +300,246 @@
   background: #bfdfd1;
   font-size: 11px;
   font-weight: 800;
+}
+
+.profile-trigger.MuiIconButton-root {
+  width: 42px;
+  height: 42px;
+  padding: 4px;
+  border: 1px solid rgba(31, 92, 75, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.profile-trigger.MuiIconButton-root:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(20, 92, 72, 0.16);
+}
+
+.profile-trigger.MuiIconButton-root:focus-visible {
+  outline: 3px solid rgba(37, 127, 100, 0.32);
+  outline-offset: 2px;
+}
+
+.profile-trigger .topbar-avatar.MuiAvatar-root {
+  width: 32px;
+  height: 32px;
+}
+
+.profile-dialog .MuiDialog-paper {
+  overflow: hidden;
+  border: 1px solid rgba(220, 232, 227, 0.9);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(220, 241, 232, 0.64), transparent 250px),
+    #fff;
+  box-shadow: 0 28px 80px rgba(20, 54, 49, 0.22);
+  animation: profile-dialog-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes profile-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.profile-dialog-title.MuiDialogTitle-root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 12px;
+}
+
+.profile-dialog-eyebrow.MuiTypography-root {
+  color: #34866f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.profile-dialog-heading.MuiTypography-root {
+  display: block;
+  margin-top: 4px;
+  color: #163440;
+  font-size: 23px;
+  font-weight: 760;
+  letter-spacing: -0.5px;
+}
+
+.profile-dialog-content.MuiDialogContent-root {
+  padding: 8px 24px 18px;
+}
+
+.profile-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 4px 0 20px;
+  padding: 14px;
+  border: 1px solid #e6efeb;
+  border-radius: 18px;
+  background: rgba(247, 251, 249, 0.9);
+}
+
+.profile-photo-preview.MuiAvatar-root {
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  border: 3px solid #fff;
+  color: #155744;
+  background: linear-gradient(135deg, #c8ead8, #e3f2eb);
+  box-shadow: 0 5px 16px rgba(24, 91, 69, 0.15);
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.profile-photo-copy {
+  min-width: 0;
+}
+
+.profile-photo-title.MuiTypography-root {
+  color: #263f43;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.profile-photo-hint.MuiTypography-root {
+  margin-top: 3px;
+  color: #77888a;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.profile-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.profile-photo-button.MuiButton-root,
+.profile-remove-photo.MuiButton-root {
+  min-width: 0;
+  padding: 4px 7px;
+  color: #17684f;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: none;
+}
+
+.profile-photo-button .MuiButton-startIcon,
+.profile-remove-photo .MuiButton-startIcon {
+  margin-right: 5px;
+}
+
+.profile-photo-button svg,
+.profile-remove-photo svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profile-remove-photo.MuiButton-root {
+  color: #687b7e;
+}
+
+.profile-dialog-alert.MuiAlert-root {
+  margin: 0 0 15px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.profile-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.profile-fields-grid .MuiTextField-root {
+  min-width: 0;
+}
+
+.profile-field-name,
+.profile-field-location,
+.profile-field-about {
+  grid-column: 1 / -1;
+}
+
+.profile-fields-grid .MuiOutlinedInput-root {
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.profile-storage-note.MuiTypography-root {
+  margin-top: 16px;
+  color: #7f8e90;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.profile-dialog-actions.MuiDialogActions-root {
+  gap: 8px;
+  padding: 12px 24px 22px;
+}
+
+.profile-cancel-button.MuiButton-root,
+.profile-save-button.MuiButton-root {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.profile-cancel-button.MuiButton-root {
+  color: #607377;
+}
+
+.profile-save-button.MuiButton-root {
+  background: linear-gradient(135deg, #14745f, #0f5e4d);
+  box-shadow: 0 8px 18px rgba(18, 107, 88, 0.18);
+}
+
+.profile-save-button.MuiButton-root:hover {
+  background: linear-gradient(135deg, #0f6855, #0c5143);
+  box-shadow: 0 11px 22px rgba(14, 88, 72, 0.23);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .profile-dialog .MuiDialog-paper {
+    margin: 12px;
+    border-radius: 20px;
+  }
+
+  .profile-dialog-title.MuiDialogTitle-root {
+    padding: 18px 18px 10px;
+  }
+
+  .profile-dialog-content.MuiDialogContent-root {
+    padding: 8px 18px 16px;
+  }
+
+  .profile-dialog-actions.MuiDialogActions-root {
+    padding: 10px 18px 18px;
+  }
+
+  .profile-fields-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-field-name,
+  .profile-field-age,
+  .profile-field-location,
+  .profile-field-phone,
+  .profile-field-occupation,
+  .profile-field-about {
+    grid-column: 1;
+  }
 }
 
 .profile-copy {
@@ -3819,6 +4075,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .profile-dialog .MuiDialog-paper {
+    animation: none !important;
+  }
+
+  .profile-trigger.MuiIconButton-root,
+  .profile-save-button.MuiButton-root {
+    transition: none;
+  }
+
   .reports-page-heading,
   .reports-toolbar,
   .reports-overview-panel.MuiPaper-root,

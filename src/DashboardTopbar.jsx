@@ -15,6 +15,7 @@ import MenuOutlined from "@mui/icons-material/MenuOutlined";
 import NotificationsNoneOutlined from "@mui/icons-material/NotificationsNoneOutlined";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
+import ProfileDialog from "./ProfileDialog.jsx";
 
 function DashboardTopbar({
   text,
@@ -23,6 +24,14 @@ function DashboardTopbar({
   navigationItems,
   searchablePages,
   initials,
+  profile,
+  profileOpen,
+  profileDialogKey,
+  profileSaveError,
+  profileLoadError,
+  onOpenProfile,
+  onCloseProfile,
+  onSaveProfile,
   onSelectPage,
   onToggleLanguage,
   onLogout,
@@ -147,9 +156,27 @@ function DashboardTopbar({
           <IconButton className="header-icon-button" aria-label={text.signOut} title={text.signOut} onClick={onLogout}>
             <LogoutOutlined />
           </IconButton>
-          <Avatar className="topbar-avatar">{initials}</Avatar>
+          <IconButton
+            className="profile-trigger"
+            onClick={onOpenProfile}
+            aria-label={text.profile.editProfile}
+            title={text.profile.editProfile}
+          >
+            <Avatar className="topbar-avatar" src={profile.avatar || undefined}>{initials}</Avatar>
+          </IconButton>
         </Box>
       </Box>
+
+      <ProfileDialog
+        key={profileDialogKey}
+        open={profileOpen}
+        onClose={onCloseProfile}
+        profile={profile}
+        text={text.profile}
+        loadError={profileLoadError}
+        saveError={profileSaveError}
+        onSaveProfile={onSaveProfile}
+      />
 
       <Popover
         open={Boolean(notificationAnchor)}

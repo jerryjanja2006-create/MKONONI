@@ -17,6 +17,8 @@ function DashboardSidebar({
   language,
   name,
   initials,
+  profileImage,
+  onOpenProfile,
   navigationItems,
   activePage,
   onSelectPage,
@@ -89,9 +91,14 @@ function DashboardSidebar({
             <Typography className="help-card-description" variant="body2">{text.teamHere}</Typography>
             <Button className="help-card-action" size="small">{text.helpCenter} <ChevronRight /></Button>
           </Box>
-          <Box className="profile-row">
+          <ListItemButton
+            component="button"
+            className="profile-row"
+            onClick={onOpenProfile}
+            aria-label={text.profile.editProfile}
+          >
             <Box className="profile-avatar-wrap">
-              <Avatar className="profile-avatar">{initials}</Avatar>
+              <Avatar className="profile-avatar" src={profileImage || undefined}>{initials}</Avatar>
               <Box className="profile-status" aria-label="Online" />
             </Box>
             <Box className="profile-copy">
@@ -99,7 +106,7 @@ function DashboardSidebar({
               <Typography variant="caption">{text.personalAccount}</Typography>
             </Box>
             <ChevronRight className="profile-chevron" />
-          </Box>
+          </ListItemButton>
         </Box>
       </Box>
     </>
